@@ -233,10 +233,7 @@ QWidget#sidebar QToolButton:checked {background:${selection};border-color:${bord
     }
     sheet = scaled + sheet.mid(from);
     sheet.replace("${sans}", QFontDatabase::systemFont(QFontDatabase::GeneralFont).family());
-    sheet.replace("${mono}", QSettings()
-                                 .value("editor/fontFamily",
-                                        QFontDatabase::systemFont(QFontDatabase::FixedFont).family())
-                                 .toString());
+    sheet.replace("${mono}", ThemeManager::monospaceFamily());
     const Palette& p = palette();
     const std::pair<const char*, QString> vars[] = {{"window", p.window},
                                                     {"sidebar", p.sidebar},
@@ -348,7 +345,22 @@ void ThemeManager::apply(Theme theme) {
     qApp->setStyleSheet(stylesheet());
 }
 
+QString ThemeManager::monospaceFamily() {
+    const auto families = QFontDatabase::families();
+    auto family =
+        QSettings()
+            .value("editor/fontFamily", QFontDatabase::systemFont(QFontDatabase::FixedFont).family())
+            .toString();
+    if (!families.contains(family) || !QFontDatabase::isFixedPitch(family)) {
+        for (const auto& candidate : families)
+            if (QFontDatabase::isFixedPitch(candidate))
+                return candidate;
+    }
+    return family;
+}
+
 QList<Theme> ThemeManager::themes() {
+
     QList<Theme> result{Theme::Darcula, Theme::Light, Theme::HighContrast};
     for (int i = 0; i < importedThemes().size(); ++i)
         result.append(static_cast<Theme>(100 + i));

@@ -42,10 +42,7 @@ TerminalView::~TerminalView() {
 }
 
 void TerminalView::updateMetrics() {
-    terminalFont_ =
-        QFont(QSettings()
-                  .value("editor/fontFamily", QFontDatabase::systemFont(QFontDatabase::FixedFont).family())
-                  .toString());
+    terminalFont_ = QFont(tsui::ThemeManager::monospaceFamily());
     terminalFont_.setStyleHint(QFont::TypeWriter);
     terminalFont_.setFixedPitch(true);
     terminalFont_.setPixelSize(qRound(14 * tsui::ThemeManager::scale()));

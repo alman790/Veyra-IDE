@@ -29,6 +29,7 @@ enum class Role {
 class ThemeManager {
   public:
     static QList<Theme> themes();
+    static QString monospaceFamily();
     static QColor syntaxColor(const QString& role, const QColor& fallback);
     static double scale() noexcept;
     static void setScale(double value);

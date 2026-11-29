@@ -229,9 +229,13 @@ void AgentPanel::append(const QString& title, const QString& text) {
     markdown.setMarkdown(text, QTextDocument::MarkdownFeatures(QTextDocument::MarkdownDialectGitHub) |
                                    QTextDocument::MarkdownNoHTML);
     QString body = markdown.toHtml();
-    body.replace("font-family:'monospace'",
-                 "font-family:'" + QFontDatabase::systemFont(QFontDatabase::FixedFont).family() + "'");
+    body.replace("font-family:'monospace'", "font-family:'" + tsui::ThemeManager::monospaceFamily() + "'");
+    body.replace("<pre style=", "<table width=\"100%\" cellpadding=\"10\" cellspacing=\"0\" bgcolor=\"" +
+                                    tsui::ThemeManager::color(tsui::Role::Raised).name() +
+                                    "\"><tr><td><pre style=");
+    body.replace("</pre>", "</pre></td></tr></table>");
     const auto start = body.indexOf("<body");
+
     if (start >= 0)
         body = body.mid(body.indexOf('>', start) + 1);
     const auto end = body.lastIndexOf("</body>");

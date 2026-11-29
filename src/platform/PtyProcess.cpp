@@ -1,5 +1,6 @@
 #include "PtyProcess.hpp"
 #include <QTimer>
+#include <cstring>
 #ifdef Q_OS_WIN
 #ifndef NOMINMAX
 #define NOMINMAX
@@ -172,7 +173,7 @@ void PtyProcess::start(const QString& program, const QStringList& arguments, con
     PROCESS_INFORMATION process{};
     const bool ok =
         CreateProcessW(reinterpret_cast<LPCWSTR>(program.utf16()), line.data(), nullptr, nullptr, FALSE,
-                       EXTENDED_STARTUPINFO_PRESENT | CREATE_UNICODE_ENVIRONMENT,
+                       EXTENDED_STARTUPINFO_PRESENT | CREATE_UNICODE_ENVIRONMENT | CREATE_SUSPENDED,
                        const_cast<ushort*>(environmentBlock.utf16()),
                        reinterpret_cast<LPCWSTR>(directory.utf16()), &startup.StartupInfo, &process);
     DeleteProcThreadAttributeList(list);
@@ -181,15 +182,17 @@ void PtyProcess::start(const QString& program, const QStringList& arguments, con
         emit failed(QString("Could not start terminal process (%1).").arg(GetLastError()));
         return;
     }
-    CloseHandle(process.hThread);
     s.process = process.hProcess;
     QString error;
     if (!s.tree.attach(process.dwProcessId, error)) {
-        emit failed(error);
         stop();
+        CloseHandle(process.hThread);
         close();
+        emit failed(error);
         return;
     }
+    ResumeThread(process.hThread);
+    CloseHandle(process.hThread);
     const HANDLE output = s.output;
     s.reader = QThread::create([this, output] {
         state_->readerId.store(GetCurrentThreadId());

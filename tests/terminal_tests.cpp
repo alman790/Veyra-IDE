@@ -43,6 +43,8 @@ int main(int argc, char** argv) {
     QTemporaryDir temporary;
     QSettings::setDefaultFormat(QSettings::IniFormat);
     QSettings::setPath(QSettings::IniFormat, QSettings::UserScope, temporary.path());
+    QSettings().setValue("agent/providerStore", temporary.filePath("review/config.dets"));
+    QSettings().setValue("agent/beamcoreConfig", temporary.filePath("no-import.dets"));
     UiLanguage::initialize();
     try {
         require(tsui::ThemeManager::themes().size() == 34, "All Beamcore themes are available");
