@@ -14,10 +14,15 @@
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
 #include <QPushButton>
+#include <QRegularExpression>
 #include <QScrollBar>
 #include <QSettings>
 #include <QTemporaryDir>
 #include <QTest>
+#ifndef Q_OS_WIN
+#include <signal.h>
+#include <unistd.h>
+#endif
 #include <QTextBrowser>
 #include <iostream>
 #include <stdexcept>
@@ -36,7 +41,18 @@ static bool waitFor(const std::function<bool()>& predicate, int limit = 15000) {
 }
 
 int main(int argc, char** argv) {
+#ifndef Q_OS_WIN
+    if (argc == 2 && std::string(argv[1]) == "--terminal-job") {
+        if (setpgid(0, 0) != 0)
+            return 2;
+        signal(SIGHUP, SIG_IGN);
+        std::cout << "job:" << getpid() << std::endl;
+        sleep(30);
+        return 0;
+    }
+#endif
     QApplication app(argc, argv);
+
     Q_INIT_RESOURCE(branding);
     app.setOrganizationName("VeyraTests");
     app.setApplicationName("Terminal");
@@ -97,6 +113,8 @@ int main(int argc, char** argv) {
         bool done = false;
         QObject::connect(&process, &PtyProcess::received, &app,
                          [&](const QByteArray& data) { output += data; });
+        terminal.write = [&](const QByteArray& data) { process.write(data); };
+        QObject::connect(&process, &PtyProcess::received, &terminal, &TerminalView::feed);
         QObject::connect(&process, &PtyProcess::failed, &app, [&](const QString& error) { failure = error; });
         QObject::connect(&process, &PtyProcess::finished, &app, [&](int) { done = true; });
 #ifndef Q_OS_WIN
@@ -111,6 +129,23 @@ int main(int argc, char** argv) {
         process.write("input value\n");
         require(waitFor([&] { return done; }), "PTY process completes");
         require(output.contains("got:input value"), "Interactive input roundtrip");
+        output.clear();
+        done = false;
+        auto jobEnvironment = QProcessEnvironment::systemEnvironment();
+        jobEnvironment.insert("VEYRA_TEST_TERMINAL_CHILD", QCoreApplication::applicationFilePath());
+        process.start("/bin/sh", {"-c", "\"$VEYRA_TEST_TERMINAL_CHILD\" --terminal-job & wait"},
+                      temporary.path(), jobEnvironment, 24, 91);
+        require(
+            waitFor([&] {
+                return QRegularExpression("job:(\\d+)\\r?\\n").match(QString::fromUtf8(output)).hasMatch();
+            }),
+            "Interactive job starts");
+        const auto match = QRegularExpression("job:(\\d+)").match(QString::fromUtf8(output));
+        const auto job = static_cast<pid_t>(match.captured(1).toLongLong());
+        require(job > 0 && getpgid(job) == job, "Shell creates a separate job process group");
+        process.stop();
+        require(waitFor([&] { return done && kill(job, 0) != 0; }),
+                "Stopping a session terminates separate shell jobs");
 #else
         process.start(qEnvironmentVariable("COMSPEC", "C:/Windows/System32/cmd.exe"), {"/D", "/Q"},
                       temporary.path(), QProcessEnvironment::systemEnvironment(), 24, 91);
@@ -194,7 +229,6 @@ int main(int argc, char** argv) {
             failure.clear();
             done = false;
             terminal.reset();
-            QObject::connect(&process, &PtyProcess::received, &terminal, &TerminalView::feed);
             process.start(
                 runtime,
                 {"eval", "Code.eval_file(System.fetch_env!(\"VEYRA_AGENT_STATE\") <> \"/session.exs\")"},

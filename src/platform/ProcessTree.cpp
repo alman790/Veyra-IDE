@@ -1,4 +1,5 @@
 #include "ProcessTree.hpp"
+#include <algorithm>
 #ifdef Q_OS_WIN
 #ifndef NOMINMAX
 #define NOMINMAX
@@ -6,6 +7,12 @@
 #include <windows.h>
 #else
 #include <signal.h>
+#ifdef Q_OS_MACOS
+#include <libproc.h>
+#include <vector>
+#elif defined(Q_OS_LINUX)
+#include <QDir>
+#endif
 #include <unistd.h>
 #endif
 ProcessTree::~ProcessTree() {
@@ -57,8 +64,33 @@ void ProcessTree::terminate() {
     if (job_)
         TerminateJobObject(static_cast<HANDLE>(job_), 130);
 #else
-    if (pid_ > 0)
-        kill(-static_cast<pid_t>(pid_), SIGKILL);
+    if (pid_ > 0) {
+        const auto session = static_cast<pid_t>(pid_);
+        kill(-session, SIGSTOP);
+        for (int pass = 0; pass < 2; ++pass) {
+#ifdef Q_OS_MACOS
+            const int capacity = proc_listallpids(nullptr, 0) + 128;
+            std::vector<pid_t> processes(static_cast<size_t>(std::max(capacity, 128)));
+            const int count =
+                proc_listallpids(processes.data(), static_cast<int>(processes.size() * sizeof(pid_t)));
+            for (int index = 0; index < count && index < static_cast<int>(processes.size()); ++index) {
+                const auto pid = processes[static_cast<size_t>(index)];
+                if (pid > 0 && pid != session && getsid(pid) == session)
+                    kill(pid, SIGKILL);
+            }
+#elif defined(Q_OS_LINUX)
+            const auto processes = QDir("/proc").entryList(QDir::Dirs | QDir::NoDotAndDotDot);
+            for (const auto& entry : processes) {
+                bool valid = false;
+                const auto pid = static_cast<pid_t>(entry.toInt(&valid));
+                if (valid && pid > 0 && pid != session && getsid(pid) == session)
+                    kill(pid, SIGKILL);
+            }
+#endif
+        }
+        kill(-session, SIGKILL);
+    }
+
 #endif
 }
 

@@ -51,6 +51,7 @@ int wmain(int argc, wchar_t** argv) {
         SetEnvironmentVariableW(L"RELEASE_VSN", version.c_str());
         SetEnvironmentVariableW(L"RELEASE_NAME", L"beamcore");
         SetEnvironmentVariableW(L"RELEASE_COMMAND", L"eval");
+        SetEnvironmentVariableW(L"RELEASE_SYS_CONFIG", (release / L"sys").c_str());
         SetEnvironmentVariableW(L"ROOTDIR", root.c_str());
         SetEnvironmentVariableW(L"BINDIR", runtime.c_str());
         SetEnvironmentVariableW(L"EMU", L"beam");

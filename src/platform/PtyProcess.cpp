@@ -136,6 +136,8 @@ void PtyProcess::start(const QString& program, const QStringList& arguments, con
     }
     STARTUPINFOEXW startup{};
     startup.StartupInfo.cb = sizeof(startup);
+    // Keep redirected launcher streams out of the pseudo console.
+    startup.StartupInfo.dwFlags = STARTF_USESTDHANDLES;
     startup.lpAttributeList = list;
     if (!UpdateProcThreadAttribute(list, 0, PROC_THREAD_ATTRIBUTE_PSEUDOCONSOLE, s.console, sizeof(s.console),
                                    nullptr, nullptr)) {
