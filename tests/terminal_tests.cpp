@@ -177,6 +177,11 @@ int main(int argc, char** argv) {
             env.insert("TERM", "xterm-256color");
             env.insert("COLORTERM", "truecolor");
             env.remove("NO_COLOR");
+#ifdef Q_OS_WIN
+            env.insert("PATH", QFileInfo(runtime).dir().absoluteFilePath("../..") + ';' +
+                                   qEnvironmentVariable("SystemRoot") + "/System32");
+#endif
+
             env.insert("VEYRA_AGENT_STATE", temporary.path());
             env.insert("VEYRA_AGENT_CONFIG", temporary.filePath("full/config.dets"));
             env.insert("VEYRA_THEME_FILE", theme.fileName());

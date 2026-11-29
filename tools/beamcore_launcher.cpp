@@ -54,7 +54,15 @@ int wmain(int argc, wchar_t** argv) {
         SetEnvironmentVariableW(L"ROOTDIR", root.c_str());
         SetEnvironmentVariableW(L"BINDIR", runtime.c_str());
         SetEnvironmentVariableW(L"EMU", L"beam");
+        const DWORD pathSize = GetEnvironmentVariableW(L"PATH", nullptr, 0);
+        std::vector<wchar_t> searchPath(pathSize + 1, 0);
+        if (pathSize)
+            GetEnvironmentVariableW(L"PATH", searchPath.data(), static_cast<DWORD>(searchPath.size()));
+        const auto bundledPath =
+            runtime.wstring() + L';' + root.parent_path().wstring() + L';' + searchPath.data();
+        SetEnvironmentVariableW(L"PATH", bundledPath.c_str());
         const auto program = runtime / L"erl.exe";
+
         const std::vector<std::wstring> arguments{L"-noshell",
                                                   L"-boot",
                                                   (release / L"start_clean").wstring(),

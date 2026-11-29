@@ -47,6 +47,9 @@ if(UNIX AND NOT APPLE)
 endif()
 if(WIN32)
     add_executable(veyra_beamcore_launcher tools/beamcore_launcher.cpp)
+    if(MSVC)
+        set_property(TARGET veyra_beamcore_launcher PROPERTY MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+    endif()
     add_dependencies(veyra_beamcore_assets veyra_beamcore_launcher)
     add_custom_command(TARGET veyra_beamcore_assets POST_BUILD
         COMMAND "${CMAKE_COMMAND}" -E copy "$<TARGET_FILE:veyra_beamcore_launcher>" "${TS_BEAMCORE_OUTPUT}/bin/beamcore.exe"
