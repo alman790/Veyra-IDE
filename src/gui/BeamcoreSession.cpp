@@ -113,6 +113,7 @@ bool BeamcoreSession::prepare() {
     environment.insert("VEYRA_THEME_FILE", state_ + "/theme");
     environment.insert("VEYRA_MESH",
                        QSettings().value("agent/meshEnabled", false).toBool() ? "true" : "false");
+    environment.remove("NO_COLOR");
     environment.remove("TELEGRAM_BOT_TOKEN");
     environment.remove("DISCORD_BOT_TOKEN");
     environment.remove("BEAMCORE_TARGET_NODE");

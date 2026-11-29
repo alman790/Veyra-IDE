@@ -13,8 +13,10 @@ if endpoint = System.get_env("VEYRA_LOCAL_ENDPOINT") do
     "auth" => "bearer",
     "api_key" => System.fetch_env!("VEYRA_LOCAL_TOKEN")
   })
+
   if map_size(Beamcore.Config.list_providers()) == 1 do
     Beamcore.Config.set_active_provider("Veyra Qwen")
+
     for screen <- [:agent, :chat] do
       Beamcore.Config.set_active_provider(screen, "Veyra Qwen")
       Beamcore.Config.set_active_model(screen, "veyra-qwen")
@@ -23,20 +25,28 @@ if endpoint = System.get_env("VEYRA_LOCAL_ENDPOINT") do
 end
 
 theme_file = System.fetch_env!("VEYRA_THEME_FILE")
+
 Task.start(fn ->
   poll = fn poll, previous ->
     case File.read(theme_file) do
       {:ok, key} when key != previous ->
         name = String.trim(key)
         theme = Enum.find(Beamcore.TUI.Theme.list_themes(), &(Atom.to_string(&1) == name))
-        if theme, do: Beamcore.TUI.Theme.set_theme(theme)
+
+        if theme do
+          Beamcore.TUI.Theme.set_theme(theme)
+          if pid = Process.whereis(ExRatatui.Server), do: send(pid, :veyra_theme_changed)
+        end
+
         Process.sleep(500)
         poll.(poll, key)
+
       _ ->
         Process.sleep(500)
         poll.(poll, previous)
     end
   end
+
   poll.(poll, nil)
 end)
 

@@ -4,8 +4,14 @@ if(WIN32)
     string(REPLACE "include_executables_for: [:unix]" "include_executables_for: [:windows]" project "${project}")
     file(WRITE "${TS_SOURCE}/mix.exs" "${project}")
 endif()
+set(ENV{MIX_ENV} prod)
+if(WIN32)
+    set(mixCommand "$ENV{COMSPEC}" /D /C call "${TS_MIX}")
+else()
+    set(mixCommand "${TS_MIX}")
+endif()
 foreach(arguments IN ITEMS "local.hex;--force" "local.rebar;--force" "deps.get" "release;--overwrite")
-    execute_process(COMMAND "${CMAKE_COMMAND}" -E env MIX_ENV=prod "${TS_MIX}" ${arguments}
+    execute_process(COMMAND ${mixCommand} ${arguments}
         WORKING_DIRECTORY "${TS_SOURCE}" COMMAND_ERROR_IS_FATAL ANY)
 endforeach()
 # Remove build-only payloads from precompiled NIF packages.

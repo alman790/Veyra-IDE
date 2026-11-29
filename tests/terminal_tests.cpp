@@ -176,6 +176,7 @@ int main(int argc, char** argv) {
             env.insert("USERPROFILE", temporary.path());
             env.insert("TERM", "xterm-256color");
             env.insert("COLORTERM", "truecolor");
+            env.remove("NO_COLOR");
             env.insert("VEYRA_AGENT_STATE", temporary.path());
             env.insert("VEYRA_AGENT_CONFIG", temporary.filePath("full/config.dets"));
             env.insert("VEYRA_THEME_FILE", theme.fileName());
@@ -213,7 +214,13 @@ int main(int argc, char** argv) {
             require(!terminal.screenText().trimmed().isEmpty(), "Beamcore paints terminal");
             if (qEnvironmentVariableIsSet("VEYRA_CAPTURE_UI"))
                 terminal.grab().save("/tmp/veyra-beamcore-terminal.png");
+            require(theme.open(QIODevice::WriteOnly | QIODevice::Truncate), "Update live theme");
+            theme.write("dracula");
+            theme.close();
+            require(waitFor([&] { return output.contains("38;2;248;248;242"); }),
+                    "An idle Beamcore session redraws after an IDE theme change");
             const auto proof = temporary.filePath("beamcore-proof.txt");
+
             endpoint.generate = [&](const QJsonArray&, const QJsonArray&, int, const auto&) {
                 ++calls;
                 if (!QFile::exists(proof))
