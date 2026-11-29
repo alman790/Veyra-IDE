@@ -60,8 +60,8 @@ TerminalWidget::TerminalWidget(std::function<QString()> directory, QWidget* pare
         emit sessionStarted();
     });
     connect(&process_, &PtyProcess::failed, this, [this](const QString& error) {
-        status_->setText(error);
-        status_->setToolTip(error);
+        status_->setText(UiLanguage::text(error));
+        status_->setToolTip(UiLanguage::text(error));
         emit sessionFinished();
         launch_->setEnabled(true);
         stop_->setEnabled(false);

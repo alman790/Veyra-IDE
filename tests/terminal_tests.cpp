@@ -213,7 +213,27 @@ int main(int argc, char** argv) {
             require(!terminal.screenText().trimmed().isEmpty(), "Beamcore paints terminal");
             if (qEnvironmentVariableIsSet("VEYRA_CAPTURE_UI"))
                 terminal.grab().save("/tmp/veyra-beamcore-terminal.png");
+            const auto proof = temporary.filePath("beamcore-proof.txt");
+            endpoint.generate = [&](const QJsonArray&, const QJsonArray&, int, const auto&) {
+                ++calls;
+                if (!QFile::exists(proof))
+                    return QString::fromUtf8(
+                        QJsonDocument(
+                            QJsonObject{
+                                {"name", "eeva"},
+                                {"arguments",
+                                 QJsonObject{{"code", R"(File.write!("beamcore-proof.txt", "verified"))"}}}})
+                            .toJson(QJsonDocument::Compact));
+                return QString("Tool execution verified");
+            };
+            process.write("Write the verification file");
+            process.write(QByteArray(1, char(19)));
+            require(waitFor([&] { return QFile::exists(proof); }, 30000),
+                    "Beamcore executes a local model tool call in the workspace");
+            require(waitFor([&] { return terminal.screenText().contains("Tool execution verified"); }, 15000),
+                    "Beamcore returns the tool result to the local model");
             process.resize(30, 110);
+
             process.write("/help");
             QTest::qWait(300);
             process.stop();

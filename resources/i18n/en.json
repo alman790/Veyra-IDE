@@ -678,5 +678,11 @@
   "Встроенный Beamcore (автоматически)": "Bundled Beamcore (automatic)",
   "Переопределить runtime": "Runtime override",
   "Откройте папку проекта перед запуском Beamcore.": "Open a project folder before starting Beamcore.",
-  "Завершите текущий запрос агента перед запуском сеанса.": "Finish the current agent request before starting a session."
+  "Завершите текущий запрос агента перед запуском сеанса.": "Finish the current agent request before starting a session.",
+  "Не удалось создать каналы терминала.": "Could not create terminal pipes.",
+  "Не удалось создать псевдоконсоль Windows.": "Could not create Windows pseudo console.",
+  "Не удалось подготовить процесс терминала.": "Could not prepare terminal process.",
+  "Не удалось подключить процесс терминала.": "Could not attach terminal process.",
+  "Не удалось запустить процесс терминала (%1).": "Could not start terminal process (%1).",
+  "Очередь ввода терминала заполнена.": "Terminal input queue is full."
 }
