@@ -1,5 +1,11 @@
 #include "AgentPanel.hpp"
+#include "BeamcoreSession.hpp"
+#include "ThemeManager.hpp"
 #include "UiLanguage.hpp"
+#include <QScrollBar>
+#include <QTabWidget>
+#include <QTextDocument>
+
 #include <QComboBox>
 #include <QDialog>
 #include <QDialogButtonBox>
@@ -24,7 +30,25 @@
 AgentPanel::AgentPanel(QWidget* parent) : QWidget(parent) {
     setObjectName("projectAgentPanel");
     agent_ = new ProjectAgent(this);
-    auto* layout = new QVBoxLayout(this);
+    auto* outer = new QVBoxLayout(this);
+    outer->setContentsMargins(8, 4, 8, 8);
+    auto* tabs = new QTabWidget;
+    tabs->setObjectName("agentModes");
+    auto* review = new QWidget;
+    auto* layout = new QVBoxLayout(review);
+    layout->setContentsMargins(0, 8, 0, 0);
+    tabs->addTab(review, UiLanguage::tr("Review"));
+    session_ = new BeamcoreSession(agent_->beamcore());
+    tabs->addTab(session_, "Beamcore");
+    outer->addWidget(tabs);
+    connect(session_, &BeamcoreSession::activeChanged, this, [this, tabs](bool active) {
+        fullSession_ = active;
+        tabs->setTabEnabled(0, !active);
+        if (!active)
+            agent_->beamcore()->requestProviders();
+    });
+    connect(agent_, &ProjectAgent::busyChanged, this, [tabs](bool busy) { tabs->setTabEnabled(1, !busy); });
+
     auto* providers = new QHBoxLayout;
     provider_ = new QComboBox;
     provider_->setObjectName("agentProvider");
@@ -54,6 +78,7 @@ AgentPanel::AgentPanel(QWidget* parent) : QWidget(parent) {
     auto* split = new QSplitter(Qt::Vertical);
     discussion_ = new QTextBrowser;
     discussion_->setObjectName("agentDiscussion");
+    discussion_->document()->setMaximumBlockCount(8000);
     discussion_->setOpenExternalLinks(false);
     discussion_->setOpenLinks(false);
     split->addWidget(discussion_);
@@ -64,6 +89,7 @@ AgentPanel::AgentPanel(QWidget* parent) : QWidget(parent) {
     preview_->setLineWrapMode(QPlainTextEdit::NoWrap);
     preview_->setPlaceholderText(UiLanguage::tr("Proposed changes appear here before they are applied."));
     split->addWidget(preview_);
+    preview_->hide();
     split->setSizes({300, 200});
     layout->addWidget(split, 1);
     auto* changes = new QHBoxLayout;
@@ -184,20 +210,42 @@ AgentPanel::AgentPanel(QWidget* parent) : QWidget(parent) {
                 proposal_ = proposal;
                 append(UiLanguage::tr("Proposed fix"), proposal.summary);
                 preview_->setPlainText(preview);
+                preview_->show();
                 apply_->setEnabled(true);
                 status_->setText(
                     UiLanguage::tr("Review the changes, then apply them to the editor buffers."));
             });
 }
 
+void AgentPanel::setWorkspace(std::function<QString()> workspace) {
+    session_->setWorkspace(std::move(workspace));
+}
+
 void AgentPanel::append(const QString& title, const QString& text) {
-    discussion_->append("<b>" + title.toHtmlEscaped() + "</b><pre style=\"white-space:pre-wrap\">" +
-                        text.toHtmlEscaped() + "</pre>");
+    auto* bar = discussion_->verticalScrollBar();
+    const bool follow = bar->value() == bar->maximum();
+    const int position = bar->value();
+    QTextDocument markdown;
+    markdown.setMarkdown(text, QTextDocument::MarkdownFeatures(QTextDocument::MarkdownDialectGitHub) |
+                                   QTextDocument::MarkdownNoHTML);
+    QString body = markdown.toHtml();
+    body.replace("font-family:'monospace'",
+                 "font-family:'" + QFontDatabase::systemFont(QFontDatabase::FixedFont).family() + "'");
+    const auto start = body.indexOf("<body");
+    if (start >= 0)
+        body = body.mid(body.indexOf('>', start) + 1);
+    const auto end = body.lastIndexOf("</body>");
+    if (end >= 0)
+        body.truncate(end);
+    discussion_->append("<p style=\"color:" + tsui::ThemeManager::color(tsui::Role::Accent).name() +
+                        ";font-weight:600;margin-top:18px\">" + title.toHtmlEscaped() + "</p>" + body +
+                        "<hr>");
+    bar->setValue(follow ? bar->maximum() : position);
 }
 
 void AgentPanel::showEvent(QShowEvent* event) {
     QWidget::showEvent(event);
-    if (!loadedProviders_ && !agent_->busy() && !BeamcoreClient::executable().isEmpty())
+    if (!fullSession_ && !loadedProviders_ && !agent_->busy() && !BeamcoreClient::executable().isEmpty())
         agent_->beamcore()->requestProviders();
 }
 
@@ -205,6 +253,7 @@ void AgentPanel::invalidateProposal() {
     proposal_ = {};
     apply_->setEnabled(false);
     preview_->clear();
+    preview_->hide();
 }
 
 void AgentPanel::applied() {
@@ -265,12 +314,12 @@ void AgentPanel::configure() {
     auto* advanced = new QFormLayout(runtime);
     QSettings settings;
     auto* executable = new QLineEdit(settings.value("agent/beamcoreExecutable").toString());
-    executable->setPlaceholderText("beamcore");
+    executable->setPlaceholderText(UiLanguage::tr("Bundled Beamcore (automatic)"));
     auto* browse = new QPushButton(UiLanguage::tr("Browse…"));
     auto* row = new QHBoxLayout;
     row->addWidget(executable, 1);
     row->addWidget(browse);
-    advanced->addRow(UiLanguage::tr("Beamcore executable"), row);
+    advanced->addRow(UiLanguage::tr("Runtime override"), row);
     auto* useRuntime = new QPushButton(UiLanguage::tr("Use runtime"));
     advanced->addRow(useRuntime);
     form->addRow(runtime);

@@ -60,6 +60,7 @@ defmodule Veyra.BeamcoreBridge do
     providers =
       Beamcore.Provider.Registry.list()
       |> Enum.filter(& &1.configured?)
+      |> Enum.reject(&(&1.name == "Veyra Qwen" and &1.default_model == "veyra-qwen"))
       |> Enum.map(fn provider ->
         %{
           name: provider.name,

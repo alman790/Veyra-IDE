@@ -220,18 +220,28 @@ void CodeHighlighter::refreshTheme() {
     QStringList escaped;
     for (const auto& word : words)
         escaped << QRegularExpression::escape(word);
-    add("\\b(?:" + escaped.join('|') + ")\\b", light ? "#6C4DA5" : "#C8A4ED", true);
-    add(R"(\b\d+(?:\.\d+)?(?:[uUlLfF]+)?\b)", light ? "#A45A17" : "#E9B783");
-    add(R"(\b[A-Za-z_]\w*(?=\s*\())", light ? "#2D66A2" : "#84B3EA");
+    add("\\b(?:" + escaped.join('|') + ")\\b",
+        tsui::ThemeManager::syntaxColor("syntax_keyword", QColor(light ? "#6C4DA5" : "#C8A4ED")).name(),
+        true);
+    add(R"(\b\d+(?:\.\d+)?(?:[uUlLfF]+)?\b)",
+        tsui::ThemeManager::syntaxColor("syntax_number", QColor(light ? "#A45A17" : "#E9B783")).name());
+    add(R"(\b[A-Za-z_]\w*(?=\s*\())",
+        tsui::ThemeManager::syntaxColor("syntax_function", QColor(light ? "#2D66A2" : "#84B3EA")).name());
     for (const auto& [pattern, role] : profile.highlightPatterns)
         add(QString::fromStdString(pattern),
-            role == "keyword" ? (light ? "#9A6B20" : "#E6B76E") : (light ? "#2D66A2" : "#84B3EA"), true);
-    add(R"("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')", light ? "#387B56" : "#93CDA0");
+            role == "keyword"
+                ? (light ? "#9A6B20" : "#E6B76E")
+                : (tsui::ThemeManager::syntaxColor("syntax_function", QColor(light ? "#2D66A2" : "#84B3EA"))
+                       .name()),
+            true);
+    add(R"("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')",
+        tsui::ThemeManager::syntaxColor("syntax_string", QColor(light ? "#387B56" : "#93CDA0")).name());
     if (!profile.lineComment.empty())
         add(QRegularExpression::escape(QString::fromStdString(profile.lineComment)) + "[^\\n]*",
-            light ? "#79818C" : "#8996A9");
+            tsui::ThemeManager::syntaxColor("syntax_comment", QColor(light ? "#79818C" : "#8996A9")).name());
     multiline_.setFont(document()->defaultFont());
-    multiline_.setForeground(QColor(light ? "#79818C" : "#8996A9"));
+    multiline_.setForeground(QColor(
+        tsui::ThemeManager::syntaxColor("syntax_comment", QColor(light ? "#79818C" : "#8996A9")).name()));
     rehighlight();
 }
 
@@ -271,15 +281,25 @@ void CodeHighlighter::highlightBlock(const QString& text) {
                 token.role == "interface" || token.role == "enum" || token.role == "typeParameter")
                 color = QColor(light ? "#267A83" : "#8EC6C7");
             else if (token.role == "function" || token.role == "method")
-                color = QColor(light ? "#2D66A2" : "#84B3EA");
+                color = QColor(
+                    tsui::ThemeManager::syntaxColor("syntax_function", QColor(light ? "#2D66A2" : "#84B3EA"))
+                        .name());
             else if (token.role == "keyword" || token.role == "modifier")
-                color = QColor(light ? "#6C4DA5" : "#C8A4ED");
+                color = QColor(
+                    tsui::ThemeManager::syntaxColor("syntax_keyword", QColor(light ? "#6C4DA5" : "#C8A4ED"))
+                        .name());
             else if (token.role == "string")
-                color = QColor(light ? "#387B56" : "#93CDA0");
+                color = QColor(
+                    tsui::ThemeManager::syntaxColor("syntax_string", QColor(light ? "#387B56" : "#93CDA0"))
+                        .name());
             else if (token.role == "comment")
-                color = QColor(light ? "#79818C" : "#8996A9");
+                color = QColor(
+                    tsui::ThemeManager::syntaxColor("syntax_comment", QColor(light ? "#79818C" : "#8996A9"))
+                        .name());
             else if (token.role == "number" || token.role == "enumMember")
-                color = QColor(light ? "#A45A17" : "#E9B783");
+                color = QColor(
+                    tsui::ThemeManager::syntaxColor("syntax_number", QColor(light ? "#A45A17" : "#E9B783"))
+                        .name());
             else if (token.role == "macro")
                 color = QColor(light ? "#9A6B20" : "#E6B76E");
             if (color.isValid()) {

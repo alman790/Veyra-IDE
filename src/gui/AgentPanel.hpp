@@ -4,6 +4,8 @@
 #include <QWidget>
 
 class QComboBox;
+class BeamcoreSession;
+#include <functional>
 class QLabel;
 class QLineEdit;
 class QPlainTextEdit;
@@ -13,6 +15,8 @@ class QTextBrowser;
 class AgentPanel final : public QWidget {
     Q_OBJECT
     ProjectAgent* agent_;
+    BeamcoreSession* session_;
+    bool fullSession_ = false;
     QComboBox* provider_;
     QLineEdit* model_;
     QLabel* status_;
@@ -44,6 +48,7 @@ class AgentPanel final : public QWidget {
         return proposal_;
     }
 
+    void setWorkspace(std::function<QString()> workspace);
     void invalidateProposal();
     void applied();
     void reportError(const QString& error);

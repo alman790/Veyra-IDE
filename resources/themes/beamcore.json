@@ -1,0 +1,3107 @@
+{
+  "repository": "https://github.com/beamcore/agent",
+  "revision": "b3fdf3f68f821859a9c717e41c7a54312c506991",
+  "themes": [
+    {
+      "id": "arctic",
+      "name": "Arctic",
+      "styles": {
+        "base": {
+          "fg": "#dce6f5"
+        },
+        "muted": {
+          "fg": "#8ca0be"
+        },
+        "subtle": {
+          "fg": "#506482"
+        },
+        "title": {
+          "fg": "#b4dcff"
+        },
+        "panel": {
+          "fg": "#dce6f5",
+          "bg": "#121620"
+        },
+        "border": {
+          "fg": "#64a0dc"
+        },
+        "border_hot": {
+          "fg": "#b4dcff"
+        },
+        "user": {
+          "fg": "#64c8ff"
+        },
+        "assistant": {
+          "fg": "#dce6f5"
+        },
+        "system": {
+          "fg": "#8ca0be"
+        },
+        "accent": {
+          "fg": "#b4dcff"
+        },
+        "running": {
+          "fg": "#c8e6ff"
+        },
+        "queued": {
+          "fg": "#64b4f0"
+        },
+        "done": {
+          "fg": "#64f0c8"
+        },
+        "memory": {
+          "fg": "#64b4f0"
+        },
+        "error": {
+          "fg": "#ff6464"
+        },
+        "input": {
+          "fg": "#dce6f5"
+        },
+        "cursor": {
+          "fg": "#121620",
+          "bg": "#b4dcff"
+        },
+        "thinking": {
+          "fg": "#647896"
+        },
+        "status": {
+          "fg": "#8ca0be"
+        },
+        "status_hot": {
+          "fg": "#64c8ff"
+        },
+        "syntax_keyword": {
+          "fg": "#b4dcff"
+        },
+        "syntax_comment": {
+          "fg": "#506482"
+        },
+        "syntax_string": {
+          "fg": "#64f0c8"
+        },
+        "syntax_atom": {
+          "fg": "#64c8ff"
+        },
+        "syntax_number": {
+          "fg": "#c8dcff"
+        },
+        "syntax_module": {
+          "fg": "#96c8ff"
+        },
+        "syntax_operator": {
+          "fg": "#96aac8"
+        },
+        "syntax_default": {
+          "fg": "#dce6f5"
+        },
+        "code_block": {
+          "fg": "#64dcff",
+          "bg": "#0c1018"
+        },
+        "code_header": {
+          "fg": "#64a0dc",
+          "bg": "#0c1018"
+        }
+      }
+    },
+    {
+      "id": "ayu",
+      "name": "Ayu",
+      "styles": {
+        "base": {
+          "fg": "#b6bcc5"
+        },
+        "muted": {
+          "fg": "#5c6773"
+        },
+        "subtle": {
+          "fg": "#38414c"
+        },
+        "title": {
+          "fg": "#57b5e8"
+        },
+        "panel": {
+          "fg": "#b6bcc5"
+        },
+        "border": {
+          "fg": "#5c6773"
+        },
+        "border_hot": {
+          "fg": "#57b5e8"
+        },
+        "user": {
+          "fg": "#49c895"
+        },
+        "assistant": {
+          "fg": "#b6bcc5"
+        },
+        "system": {
+          "fg": "#5c6773"
+        },
+        "accent": {
+          "fg": "#57b5e8"
+        },
+        "running": {
+          "fg": "#ffc43b"
+        },
+        "queued": {
+          "fg": "#c184e7"
+        },
+        "done": {
+          "fg": "#49c895"
+        },
+        "memory": {
+          "fg": "#57b5e8"
+        },
+        "error": {
+          "fg": "#ff5c57"
+        },
+        "input": {
+          "fg": "#b6bcc5"
+        },
+        "cursor": {
+          "fg": "#1f242e",
+          "bg": "#57b5e8"
+        },
+        "thinking": {
+          "fg": "#5c6773"
+        },
+        "status": {
+          "fg": "#5c6773"
+        },
+        "status_hot": {
+          "fg": "#57b5e8"
+        },
+        "syntax_keyword": {
+          "fg": "#ff5c57"
+        },
+        "syntax_comment": {
+          "fg": "#5c6773"
+        },
+        "syntax_string": {
+          "fg": "#49c895"
+        },
+        "syntax_atom": {
+          "fg": "#ffc43b"
+        },
+        "syntax_number": {
+          "fg": "#ffc43b"
+        },
+        "syntax_module": {
+          "fg": "#57b5e8"
+        },
+        "syntax_operator": {
+          "fg": "#ff5c57"
+        },
+        "syntax_default": {
+          "fg": "#b6bcc5"
+        },
+        "code_block": {
+          "fg": "#b6bcc5",
+          "bg": "#1f242e"
+        },
+        "code_header": {
+          "fg": "#5c6773",
+          "bg": "#1f242e"
+        }
+      }
+    },
+    {
+      "id": "catppuccin",
+      "name": "Catppuccin",
+      "styles": {
+        "base": {
+          "fg": "#cdd6f4"
+        },
+        "muted": {
+          "fg": "#6c7086"
+        },
+        "subtle": {
+          "fg": "#45475a"
+        },
+        "title": {
+          "fg": "#89b4fa"
+        },
+        "panel": {
+          "fg": "#cdd6f4"
+        },
+        "border": {
+          "fg": "#6c7086"
+        },
+        "border_hot": {
+          "fg": "#89b4fa"
+        },
+        "user": {
+          "fg": "#a6e3a1"
+        },
+        "assistant": {
+          "fg": "#cdd6f4"
+        },
+        "system": {
+          "fg": "#6c7086"
+        },
+        "accent": {
+          "fg": "#89b4fa"
+        },
+        "running": {
+          "fg": "#f9e2af"
+        },
+        "queued": {
+          "fg": "#cba6f7"
+        },
+        "done": {
+          "fg": "#a6e3a1"
+        },
+        "memory": {
+          "fg": "#89b4fa"
+        },
+        "error": {
+          "fg": "#f38ba8"
+        },
+        "input": {
+          "fg": "#cdd6f4"
+        },
+        "cursor": {
+          "fg": "#1e1e2e",
+          "bg": "#89b4fa"
+        },
+        "thinking": {
+          "fg": "#6c7086"
+        },
+        "status": {
+          "fg": "#6c7086"
+        },
+        "status_hot": {
+          "fg": "#89b4fa"
+        },
+        "syntax_keyword": {
+          "fg": "#89b4fa"
+        },
+        "syntax_comment": {
+          "fg": "#6c7086"
+        },
+        "syntax_string": {
+          "fg": "#a6e3a1"
+        },
+        "syntax_atom": {
+          "fg": "#cba6f7"
+        },
+        "syntax_number": {
+          "fg": "#f9e2af"
+        },
+        "syntax_module": {
+          "fg": "#89b4fa"
+        },
+        "syntax_operator": {
+          "fg": "#89b4fa"
+        },
+        "syntax_default": {
+          "fg": "#cdd6f4"
+        },
+        "code_block": {
+          "fg": "#cdd6f4",
+          "bg": "#1e1e2e"
+        },
+        "code_header": {
+          "fg": "#6c7086",
+          "bg": "#1e1e2e"
+        }
+      }
+    },
+    {
+      "id": "cherry",
+      "name": "Cherry",
+      "styles": {
+        "base": {
+          "fg": "#e6c8d2"
+        },
+        "muted": {
+          "fg": "#a06e82"
+        },
+        "subtle": {
+          "fg": "#643c50"
+        },
+        "title": {
+          "fg": "#ff3c64"
+        },
+        "panel": {
+          "fg": "#e6c8d2",
+          "bg": "#190f14"
+        },
+        "border": {
+          "fg": "#c83250"
+        },
+        "border_hot": {
+          "fg": "#ff3c64"
+        },
+        "user": {
+          "fg": "#ff7896"
+        },
+        "assistant": {
+          "fg": "#e6c8d2"
+        },
+        "system": {
+          "fg": "#a06e82"
+        },
+        "accent": {
+          "fg": "#ff3c64"
+        },
+        "running": {
+          "fg": "#ff96b4"
+        },
+        "queued": {
+          "fg": "#c85078"
+        },
+        "done": {
+          "fg": "#64dc96"
+        },
+        "memory": {
+          "fg": "#c85078"
+        },
+        "error": {
+          "fg": "#ff2828"
+        },
+        "input": {
+          "fg": "#e6c8d2"
+        },
+        "cursor": {
+          "fg": "#190f14",
+          "bg": "#ff3c64"
+        },
+        "thinking": {
+          "fg": "#785064"
+        },
+        "status": {
+          "fg": "#a06e82"
+        },
+        "status_hot": {
+          "fg": "#ff7896"
+        },
+        "syntax_keyword": {
+          "fg": "#ff3c64"
+        },
+        "syntax_comment": {
+          "fg": "#643c50"
+        },
+        "syntax_string": {
+          "fg": "#ffb4c8"
+        },
+        "syntax_atom": {
+          "fg": "#ff7896"
+        },
+        "syntax_number": {
+          "fg": "#c8648c"
+        },
+        "syntax_module": {
+          "fg": "#ff96b4"
+        },
+        "syntax_operator": {
+          "fg": "#b48ca0"
+        },
+        "syntax_default": {
+          "fg": "#e6c8d2"
+        },
+        "code_block": {
+          "fg": "#ff96b4",
+          "bg": "#120a0e"
+        },
+        "code_header": {
+          "fg": "#c83250",
+          "bg": "#120a0e"
+        }
+      }
+    },
+    {
+      "id": "cyberpunk",
+      "name": "Cyberpunk",
+      "styles": {
+        "base": {
+          "fg": "#dcdcf0"
+        },
+        "muted": {
+          "fg": "#64648c"
+        },
+        "subtle": {
+          "fg": "#3c3c5a"
+        },
+        "title": {
+          "fg": "#ff6ec8"
+        },
+        "panel": {
+          "fg": "#c8c8dc",
+          "bg": "#0f0f1e"
+        },
+        "border": {
+          "fg": "#ff6ec8"
+        },
+        "border_hot": {
+          "fg": "#00ffff"
+        },
+        "user": {
+          "fg": "#00ffff"
+        },
+        "assistant": {
+          "fg": "#dcdcf0"
+        },
+        "system": {
+          "fg": "#64648c"
+        },
+        "accent": {
+          "fg": "#ff6ec8"
+        },
+        "running": {
+          "fg": "#ffff00"
+        },
+        "queued": {
+          "fg": "#00c8ff"
+        },
+        "done": {
+          "fg": "#00ff80"
+        },
+        "memory": {
+          "fg": "#00c8ff"
+        },
+        "error": {
+          "fg": "#ff3232"
+        },
+        "input": {
+          "fg": "#dcdcf0"
+        },
+        "cursor": {
+          "fg": "#0f0f1e",
+          "bg": "#ff6ec8"
+        },
+        "thinking": {
+          "fg": "#64648c"
+        },
+        "status": {
+          "fg": "#64648c"
+        },
+        "status_hot": {
+          "fg": "#00ffff"
+        },
+        "syntax_keyword": {
+          "fg": "#ff6ec8"
+        },
+        "syntax_comment": {
+          "fg": "#505078"
+        },
+        "syntax_string": {
+          "fg": "#00ff80"
+        },
+        "syntax_atom": {
+          "fg": "#00ffff"
+        },
+        "syntax_number": {
+          "fg": "#ffff00"
+        },
+        "syntax_module": {
+          "fg": "#ffc800"
+        },
+        "syntax_operator": {
+          "fg": "#9696b4"
+        },
+        "syntax_default": {
+          "fg": "#dcdcf0"
+        },
+        "code_block": {
+          "fg": "#00ff80",
+          "bg": "#0a0a19"
+        },
+        "code_header": {
+          "fg": "#ff6ec8",
+          "bg": "#0a0a19"
+        }
+      }
+    },
+    {
+      "id": "default",
+      "name": "Default",
+      "styles": {
+        "base": {},
+        "muted": {
+          "fg": "gray"
+        },
+        "subtle": {
+          "fg": "dark_gray"
+        },
+        "title": {},
+        "panel": {},
+        "border": {
+          "fg": "dark_gray"
+        },
+        "border_hot": {
+          "fg": "cyan"
+        },
+        "user": {
+          "fg": "green"
+        },
+        "assistant": {},
+        "system": {
+          "fg": "gray"
+        },
+        "accent": {
+          "fg": "cyan"
+        },
+        "running": {
+          "fg": "yellow"
+        },
+        "queued": {
+          "fg": "blue"
+        },
+        "done": {
+          "fg": "green"
+        },
+        "memory": {
+          "fg": "cyan"
+        },
+        "error": {
+          "fg": "red"
+        },
+        "input": {},
+        "cursor": {
+          "fg": "black",
+          "bg": "cyan"
+        },
+        "thinking": {
+          "fg": "gray"
+        },
+        "status": {
+          "fg": "gray"
+        },
+        "status_hot": {
+          "fg": "cyan"
+        },
+        "syntax_keyword": {
+          "fg": "cyan"
+        },
+        "syntax_comment": {
+          "fg": "gray"
+        },
+        "syntax_string": {
+          "fg": "green"
+        },
+        "syntax_atom": {
+          "fg": "cyan"
+        },
+        "syntax_number": {
+          "fg": "yellow"
+        },
+        "syntax_module": {
+          "fg": "yellow"
+        },
+        "syntax_operator": {
+          "fg": "gray"
+        },
+        "syntax_default": {},
+        "code_block": {
+          "fg": "white",
+          "bg": "black"
+        },
+        "code_header": {
+          "fg": "gray",
+          "bg": "black"
+        }
+      }
+    },
+    {
+      "id": "dracula",
+      "name": "Dracula",
+      "styles": {
+        "base": {
+          "fg": "#f8f8f2"
+        },
+        "muted": {
+          "fg": "#6272a4"
+        },
+        "subtle": {
+          "fg": "#44475a"
+        },
+        "title": {
+          "fg": "#ff79c6"
+        },
+        "panel": {
+          "fg": "#f8f8f2"
+        },
+        "border": {
+          "fg": "#6272a4"
+        },
+        "border_hot": {
+          "fg": "#8be9fd"
+        },
+        "user": {
+          "fg": "#50fa7b"
+        },
+        "assistant": {
+          "fg": "#f8f8f2"
+        },
+        "system": {
+          "fg": "#6272a4"
+        },
+        "accent": {
+          "fg": "#8be9fd"
+        },
+        "running": {
+          "fg": "#f1fa8c"
+        },
+        "queued": {
+          "fg": "#bd93f9"
+        },
+        "done": {
+          "fg": "#50fa7b"
+        },
+        "memory": {
+          "fg": "#8be9fd"
+        },
+        "error": {
+          "fg": "#ff5555"
+        },
+        "input": {
+          "fg": "#f8f8f2"
+        },
+        "cursor": {
+          "fg": "#282a36",
+          "bg": "#8be9fd"
+        },
+        "thinking": {
+          "fg": "#6272a4"
+        },
+        "status": {
+          "fg": "#6272a4"
+        },
+        "status_hot": {
+          "fg": "#8be9fd"
+        },
+        "syntax_keyword": {
+          "fg": "#ff79c6"
+        },
+        "syntax_comment": {
+          "fg": "#6272a4"
+        },
+        "syntax_string": {
+          "fg": "#f1fa8c"
+        },
+        "syntax_atom": {
+          "fg": "#bd93f9"
+        },
+        "syntax_number": {
+          "fg": "#ffb86c"
+        },
+        "syntax_module": {
+          "fg": "#8be9fd"
+        },
+        "syntax_operator": {
+          "fg": "#ff79c6"
+        },
+        "syntax_default": {
+          "fg": "#f8f8f2"
+        },
+        "code_block": {
+          "fg": "#f8f8f2",
+          "bg": "#282a36"
+        },
+        "code_header": {
+          "fg": "#6272a4",
+          "bg": "#282a36"
+        }
+      }
+    },
+    {
+      "id": "everforest",
+      "name": "Everforest",
+      "styles": {
+        "base": {
+          "fg": "#d3c6aa"
+        },
+        "muted": {
+          "fg": "#858074"
+        },
+        "subtle": {
+          "fg": "#54524a"
+        },
+        "title": {
+          "fg": "#a7c080"
+        },
+        "panel": {
+          "fg": "#d3c6aa"
+        },
+        "border": {
+          "fg": "#858074"
+        },
+        "border_hot": {
+          "fg": "#a7c080"
+        },
+        "user": {
+          "fg": "#a7c080"
+        },
+        "assistant": {
+          "fg": "#d3c6aa"
+        },
+        "system": {
+          "fg": "#858074"
+        },
+        "accent": {
+          "fg": "#7fbbb3"
+        },
+        "running": {
+          "fg": "#e6b45a"
+        },
+        "queued": {
+          "fg": "#d699aa"
+        },
+        "done": {
+          "fg": "#a7c080"
+        },
+        "memory": {
+          "fg": "#7fbbb3"
+        },
+        "error": {
+          "fg": "#e67e80"
+        },
+        "input": {
+          "fg": "#d3c6aa"
+        },
+        "cursor": {
+          "fg": "#363832",
+          "bg": "#a7c080"
+        },
+        "thinking": {
+          "fg": "#858074"
+        },
+        "status": {
+          "fg": "#858074"
+        },
+        "status_hot": {
+          "fg": "#7fbbb3"
+        },
+        "syntax_keyword": {
+          "fg": "#d699aa"
+        },
+        "syntax_comment": {
+          "fg": "#858074"
+        },
+        "syntax_string": {
+          "fg": "#a7c080"
+        },
+        "syntax_atom": {
+          "fg": "#e6b45a"
+        },
+        "syntax_number": {
+          "fg": "#e6b45a"
+        },
+        "syntax_module": {
+          "fg": "#7fbbb3"
+        },
+        "syntax_operator": {
+          "fg": "#d699aa"
+        },
+        "syntax_default": {
+          "fg": "#d3c6aa"
+        },
+        "code_block": {
+          "fg": "#d3c6aa",
+          "bg": "#363832"
+        },
+        "code_header": {
+          "fg": "#858074",
+          "bg": "#363832"
+        }
+      }
+    },
+    {
+      "id": "forest",
+      "name": "Forest",
+      "styles": {
+        "base": {
+          "fg": "#bed2b4"
+        },
+        "muted": {
+          "fg": "#78966e"
+        },
+        "subtle": {
+          "fg": "#465a3c"
+        },
+        "title": {
+          "fg": "#50c850"
+        },
+        "panel": {
+          "fg": "#bed2b4",
+          "bg": "#0f160e"
+        },
+        "border": {
+          "fg": "#3ca03c"
+        },
+        "border_hot": {
+          "fg": "#50c850"
+        },
+        "user": {
+          "fg": "#8cdc64"
+        },
+        "assistant": {
+          "fg": "#bed2b4"
+        },
+        "system": {
+          "fg": "#78966e"
+        },
+        "accent": {
+          "fg": "#50c850"
+        },
+        "running": {
+          "fg": "#c8f08c"
+        },
+        "queued": {
+          "fg": "#64b450"
+        },
+        "done": {
+          "fg": "#3cc878"
+        },
+        "memory": {
+          "fg": "#64b450"
+        },
+        "error": {
+          "fg": "#dc3c28"
+        },
+        "input": {
+          "fg": "#bed2b4"
+        },
+        "cursor": {
+          "fg": "#0f160e",
+          "bg": "#50c850"
+        },
+        "thinking": {
+          "fg": "#506e46"
+        },
+        "status": {
+          "fg": "#78966e"
+        },
+        "status_hot": {
+          "fg": "#8cdc64"
+        },
+        "syntax_keyword": {
+          "fg": "#50c850"
+        },
+        "syntax_comment": {
+          "fg": "#465a3c"
+        },
+        "syntax_string": {
+          "fg": "#c8f08c"
+        },
+        "syntax_atom": {
+          "fg": "#8cdc64"
+        },
+        "syntax_number": {
+          "fg": "#3cb478"
+        },
+        "syntax_module": {
+          "fg": "#64c850"
+        },
+        "syntax_operator": {
+          "fg": "#8ca082"
+        },
+        "syntax_default": {
+          "fg": "#bed2b4"
+        },
+        "code_block": {
+          "fg": "#8cdc64",
+          "bg": "#0a100a"
+        },
+        "code_header": {
+          "fg": "#3ca03c",
+          "bg": "#0a100a"
+        }
+      }
+    },
+    {
+      "id": "github",
+      "name": "GitHub",
+      "styles": {
+        "base": {
+          "fg": "#24292f"
+        },
+        "muted": {
+          "fg": "#8b949e"
+        },
+        "subtle": {
+          "fg": "#c8cdd4"
+        },
+        "title": {
+          "fg": "#0969da"
+        },
+        "panel": {
+          "fg": "#24292f"
+        },
+        "border": {
+          "fg": "#c8cdd4"
+        },
+        "border_hot": {
+          "fg": "#0969da"
+        },
+        "user": {
+          "fg": "#0969da"
+        },
+        "assistant": {
+          "fg": "#24292f"
+        },
+        "system": {
+          "fg": "#8b949e"
+        },
+        "accent": {
+          "fg": "#0969da"
+        },
+        "running": {
+          "fg": "#d29922"
+        },
+        "queued": {
+          "fg": "#8957e5"
+        },
+        "done": {
+          "fg": "#1a7f37"
+        },
+        "memory": {
+          "fg": "#0969da"
+        },
+        "error": {
+          "fg": "#d1242f"
+        },
+        "input": {
+          "fg": "#24292f"
+        },
+        "cursor": {
+          "fg": "#ffffff",
+          "bg": "#0969da"
+        },
+        "thinking": {
+          "fg": "#8b949e"
+        },
+        "status": {
+          "fg": "#8b949e"
+        },
+        "status_hot": {
+          "fg": "#0969da"
+        },
+        "syntax_keyword": {
+          "fg": "#d1242f"
+        },
+        "syntax_comment": {
+          "fg": "#8b949e"
+        },
+        "syntax_string": {
+          "fg": "#034d20"
+        },
+        "syntax_atom": {
+          "fg": "#8957e5"
+        },
+        "syntax_number": {
+          "fg": "#0969da"
+        },
+        "syntax_module": {
+          "fg": "#d29922"
+        },
+        "syntax_operator": {
+          "fg": "#d1242f"
+        },
+        "syntax_default": {
+          "fg": "#24292f"
+        },
+        "code_block": {
+          "fg": "#24292f",
+          "bg": "#ffffff"
+        },
+        "code_header": {
+          "fg": "#8b949e",
+          "bg": "#ffffff"
+        }
+      }
+    },
+    {
+      "id": "gotham",
+      "name": "Gotham",
+      "styles": {
+        "base": {
+          "fg": "#98bbbb"
+        },
+        "muted": {
+          "fg": "#506668"
+        },
+        "subtle": {
+          "fg": "#314042"
+        },
+        "title": {
+          "fg": "#57d6d6"
+        },
+        "panel": {
+          "fg": "#98bbbb"
+        },
+        "border": {
+          "fg": "#506668"
+        },
+        "border_hot": {
+          "fg": "#57d6d6"
+        },
+        "user": {
+          "fg": "#57d6d6"
+        },
+        "assistant": {
+          "fg": "#98bbbb"
+        },
+        "system": {
+          "fg": "#506668"
+        },
+        "accent": {
+          "fg": "#57d6d6"
+        },
+        "running": {
+          "fg": "#d6b55a"
+        },
+        "queued": {
+          "fg": "#9b82b9"
+        },
+        "done": {
+          "fg": "#57d6af"
+        },
+        "memory": {
+          "fg": "#57d6d6"
+        },
+        "error": {
+          "fg": "#d65a5a"
+        },
+        "input": {
+          "fg": "#98bbbb"
+        },
+        "cursor": {
+          "fg": "#161e21",
+          "bg": "#57d6d6"
+        },
+        "thinking": {
+          "fg": "#506668"
+        },
+        "status": {
+          "fg": "#506668"
+        },
+        "status_hot": {
+          "fg": "#57d6d6"
+        },
+        "syntax_keyword": {
+          "fg": "#9b82b9"
+        },
+        "syntax_comment": {
+          "fg": "#506668"
+        },
+        "syntax_string": {
+          "fg": "#57d6af"
+        },
+        "syntax_atom": {
+          "fg": "#d6b55a"
+        },
+        "syntax_number": {
+          "fg": "#d6b55a"
+        },
+        "syntax_module": {
+          "fg": "#57d6d6"
+        },
+        "syntax_operator": {
+          "fg": "#9b82b9"
+        },
+        "syntax_default": {
+          "fg": "#98bbbb"
+        },
+        "code_block": {
+          "fg": "#98bbbb",
+          "bg": "#161e21"
+        },
+        "code_header": {
+          "fg": "#506668",
+          "bg": "#161e21"
+        }
+      }
+    },
+    {
+      "id": "gruvbox",
+      "name": "Gruvbox",
+      "styles": {
+        "base": {
+          "fg": "#ebdbb2"
+        },
+        "muted": {
+          "fg": "#928374"
+        },
+        "subtle": {
+          "fg": "#504945"
+        },
+        "title": {
+          "fg": "#fabd2f"
+        },
+        "panel": {
+          "fg": "#ebdbb2"
+        },
+        "border": {
+          "fg": "#928374"
+        },
+        "border_hot": {
+          "fg": "#fabd2f"
+        },
+        "user": {
+          "fg": "#b8bb26"
+        },
+        "assistant": {
+          "fg": "#ebdbb2"
+        },
+        "system": {
+          "fg": "#928374"
+        },
+        "accent": {
+          "fg": "#fabd2f"
+        },
+        "running": {
+          "fg": "#fe8019"
+        },
+        "queued": {
+          "fg": "#d3869b"
+        },
+        "done": {
+          "fg": "#b8bb26"
+        },
+        "memory": {
+          "fg": "#83a598"
+        },
+        "error": {
+          "fg": "#fb4934"
+        },
+        "input": {
+          "fg": "#ebdbb2"
+        },
+        "cursor": {
+          "fg": "#282828",
+          "bg": "#fabd2f"
+        },
+        "thinking": {
+          "fg": "#928374"
+        },
+        "status": {
+          "fg": "#928374"
+        },
+        "status_hot": {
+          "fg": "#fabd2f"
+        },
+        "syntax_keyword": {
+          "fg": "#fe8019"
+        },
+        "syntax_comment": {
+          "fg": "#928374"
+        },
+        "syntax_string": {
+          "fg": "#b8bb26"
+        },
+        "syntax_atom": {
+          "fg": "#d3869b"
+        },
+        "syntax_number": {
+          "fg": "#d3869b"
+        },
+        "syntax_module": {
+          "fg": "#fabd2f"
+        },
+        "syntax_operator": {
+          "fg": "#fabd2f"
+        },
+        "syntax_default": {
+          "fg": "#ebdbb2"
+        },
+        "code_block": {
+          "fg": "#ebdbb2",
+          "bg": "#282828"
+        },
+        "code_header": {
+          "fg": "#928374",
+          "bg": "#282828"
+        }
+      }
+    },
+    {
+      "id": "kanagawa",
+      "name": "Kanagawa",
+      "styles": {
+        "base": {
+          "fg": "#dcd7ba"
+        },
+        "muted": {
+          "fg": "#706e64"
+        },
+        "subtle": {
+          "fg": "#44423c"
+        },
+        "title": {
+          "fg": "#7ea7c4"
+        },
+        "panel": {
+          "fg": "#dcd7ba"
+        },
+        "border": {
+          "fg": "#706e64"
+        },
+        "border_hot": {
+          "fg": "#7ea7c4"
+        },
+        "user": {
+          "fg": "#98bb6c"
+        },
+        "assistant": {
+          "fg": "#dcd7ba"
+        },
+        "system": {
+          "fg": "#706e64"
+        },
+        "accent": {
+          "fg": "#7ea7c4"
+        },
+        "running": {
+          "fg": "#e4b463"
+        },
+        "queued": {
+          "fg": "#b990c4"
+        },
+        "done": {
+          "fg": "#98bb6c"
+        },
+        "memory": {
+          "fg": "#7ea7c4"
+        },
+        "error": {
+          "fg": "#c34043"
+        },
+        "input": {
+          "fg": "#dcd7ba"
+        },
+        "cursor": {
+          "fg": "#1c1b19",
+          "bg": "#7ea7c4"
+        },
+        "thinking": {
+          "fg": "#706e64"
+        },
+        "status": {
+          "fg": "#706e64"
+        },
+        "status_hot": {
+          "fg": "#7ea7c4"
+        },
+        "syntax_keyword": {
+          "fg": "#b990c4"
+        },
+        "syntax_comment": {
+          "fg": "#706e64"
+        },
+        "syntax_string": {
+          "fg": "#98bb6c"
+        },
+        "syntax_atom": {
+          "fg": "#e4b463"
+        },
+        "syntax_number": {
+          "fg": "#e4b463"
+        },
+        "syntax_module": {
+          "fg": "#7ea7c4"
+        },
+        "syntax_operator": {
+          "fg": "#b990c4"
+        },
+        "syntax_default": {
+          "fg": "#dcd7ba"
+        },
+        "code_block": {
+          "fg": "#dcd7ba",
+          "bg": "#1c1b19"
+        },
+        "code_header": {
+          "fg": "#706e64",
+          "bg": "#1c1b19"
+        }
+      }
+    },
+    {
+      "id": "lavender",
+      "name": "Lavender",
+      "styles": {
+        "base": {
+          "fg": "#d2c8e6"
+        },
+        "muted": {
+          "fg": "#8c78aa"
+        },
+        "subtle": {
+          "fg": "#50416e"
+        },
+        "title": {
+          "fg": "#b482ff"
+        },
+        "panel": {
+          "fg": "#d2c8e6",
+          "bg": "#14101e"
+        },
+        "border": {
+          "fg": "#8c64dc"
+        },
+        "border_hot": {
+          "fg": "#b482ff"
+        },
+        "user": {
+          "fg": "#c8a0ff"
+        },
+        "assistant": {
+          "fg": "#d2c8e6"
+        },
+        "system": {
+          "fg": "#8c78aa"
+        },
+        "accent": {
+          "fg": "#b482ff"
+        },
+        "running": {
+          "fg": "#dcb4ff"
+        },
+        "queued": {
+          "fg": "#a078dc"
+        },
+        "done": {
+          "fg": "#82e6b4"
+        },
+        "memory": {
+          "fg": "#a078dc"
+        },
+        "error": {
+          "fg": "#ff5078"
+        },
+        "input": {
+          "fg": "#d2c8e6"
+        },
+        "cursor": {
+          "fg": "#14101e",
+          "bg": "#b482ff"
+        },
+        "thinking": {
+          "fg": "#645082"
+        },
+        "status": {
+          "fg": "#8c78aa"
+        },
+        "status_hot": {
+          "fg": "#c8a0ff"
+        },
+        "syntax_keyword": {
+          "fg": "#b482ff"
+        },
+        "syntax_comment": {
+          "fg": "#50416e"
+        },
+        "syntax_string": {
+          "fg": "#ffb4dc"
+        },
+        "syntax_atom": {
+          "fg": "#c8a0ff"
+        },
+        "syntax_number": {
+          "fg": "#a0c8ff"
+        },
+        "syntax_module": {
+          "fg": "#dcb4ff"
+        },
+        "syntax_operator": {
+          "fg": "#a08cbe"
+        },
+        "syntax_default": {
+          "fg": "#d2c8e6"
+        },
+        "code_block": {
+          "fg": "#c8a0ff",
+          "bg": "#0e0b16"
+        },
+        "code_header": {
+          "fg": "#8c64dc",
+          "bg": "#0e0b16"
+        }
+      }
+    },
+    {
+      "id": "matrix",
+      "name": "Matrix",
+      "styles": {
+        "base": {
+          "fg": "#00ff41"
+        },
+        "muted": {
+          "fg": "#008c28"
+        },
+        "subtle": {
+          "fg": "#003c14"
+        },
+        "title": {
+          "fg": "#00ff41"
+        },
+        "panel": {
+          "fg": "#00ff41",
+          "bg": "#000a00"
+        },
+        "border": {
+          "fg": "#00b432"
+        },
+        "border_hot": {
+          "fg": "#00ff41"
+        },
+        "user": {
+          "fg": "#b4ffb4"
+        },
+        "assistant": {
+          "fg": "#00ff41"
+        },
+        "system": {
+          "fg": "#008c28"
+        },
+        "accent": {
+          "fg": "#00ff41"
+        },
+        "running": {
+          "fg": "#c8ffc8"
+        },
+        "queued": {
+          "fg": "#00c832"
+        },
+        "done": {
+          "fg": "#00ff41"
+        },
+        "memory": {
+          "fg": "#00c832"
+        },
+        "error": {
+          "fg": "#ff0000"
+        },
+        "input": {
+          "fg": "#00ff41"
+        },
+        "cursor": {
+          "fg": "#000a00",
+          "bg": "#00ff41"
+        },
+        "thinking": {
+          "fg": "#00641e"
+        },
+        "status": {
+          "fg": "#008c28"
+        },
+        "status_hot": {
+          "fg": "#00ff41"
+        },
+        "syntax_keyword": {
+          "fg": "#00ff41"
+        },
+        "syntax_comment": {
+          "fg": "#005019"
+        },
+        "syntax_string": {
+          "fg": "#b4ffb4"
+        },
+        "syntax_atom": {
+          "fg": "#00dc37"
+        },
+        "syntax_number": {
+          "fg": "#c8ffc8"
+        },
+        "syntax_module": {
+          "fg": "#00c832"
+        },
+        "syntax_operator": {
+          "fg": "#00a02d"
+        },
+        "syntax_default": {
+          "fg": "#00ff41"
+        },
+        "code_block": {
+          "fg": "#00ff41",
+          "bg": "#000500"
+        },
+        "code_header": {
+          "fg": "#00b432",
+          "bg": "#000500"
+        }
+      }
+    },
+    {
+      "id": "melange",
+      "name": "Melange",
+      "styles": {
+        "base": {
+          "fg": "#ccc5b3"
+        },
+        "muted": {
+          "fg": "#807b6e"
+        },
+        "subtle": {
+          "fg": "#4a4840"
+        },
+        "title": {
+          "fg": "#cc9966"
+        },
+        "panel": {
+          "fg": "#ccc5b3"
+        },
+        "border": {
+          "fg": "#807b6e"
+        },
+        "border_hot": {
+          "fg": "#cc9966"
+        },
+        "user": {
+          "fg": "#99bb74"
+        },
+        "assistant": {
+          "fg": "#ccc5b3"
+        },
+        "system": {
+          "fg": "#807b6e"
+        },
+        "accent": {
+          "fg": "#cc9966"
+        },
+        "running": {
+          "fg": "#e6b45a"
+        },
+        "queued": {
+          "fg": "#aa8cb4"
+        },
+        "done": {
+          "fg": "#99bb74"
+        },
+        "memory": {
+          "fg": "#78aab4"
+        },
+        "error": {
+          "fg": "#cc6666"
+        },
+        "input": {
+          "fg": "#ccc5b3"
+        },
+        "cursor": {
+          "fg": "#302e2a",
+          "bg": "#cc9966"
+        },
+        "thinking": {
+          "fg": "#807b6e"
+        },
+        "status": {
+          "fg": "#807b6e"
+        },
+        "status_hot": {
+          "fg": "#cc9966"
+        },
+        "syntax_keyword": {
+          "fg": "#aa8cb4"
+        },
+        "syntax_comment": {
+          "fg": "#807b6e"
+        },
+        "syntax_string": {
+          "fg": "#99bb74"
+        },
+        "syntax_atom": {
+          "fg": "#e6b45a"
+        },
+        "syntax_number": {
+          "fg": "#e6b45a"
+        },
+        "syntax_module": {
+          "fg": "#cc9966"
+        },
+        "syntax_operator": {
+          "fg": "#aa8cb4"
+        },
+        "syntax_default": {
+          "fg": "#ccc5b3"
+        },
+        "code_block": {
+          "fg": "#ccc5b3",
+          "bg": "#302e2a"
+        },
+        "code_header": {
+          "fg": "#807b6e",
+          "bg": "#302e2a"
+        }
+      }
+    },
+    {
+      "id": "molokai",
+      "name": "Molokai",
+      "styles": {
+        "base": {
+          "fg": "#f8f8f2"
+        },
+        "muted": {
+          "fg": "#6c6c6c"
+        },
+        "subtle": {
+          "fg": "#3b3b3b"
+        },
+        "title": {
+          "fg": "#a6e22e"
+        },
+        "panel": {
+          "fg": "#f8f8f2"
+        },
+        "border": {
+          "fg": "#6c6c6c"
+        },
+        "border_hot": {
+          "fg": "#a6e22e"
+        },
+        "user": {
+          "fg": "#a6e22e"
+        },
+        "assistant": {
+          "fg": "#f8f8f2"
+        },
+        "system": {
+          "fg": "#6c6c6c"
+        },
+        "accent": {
+          "fg": "#66d9ef"
+        },
+        "running": {
+          "fg": "#fd971f"
+        },
+        "queued": {
+          "fg": "#ae81ff"
+        },
+        "done": {
+          "fg": "#a6e22e"
+        },
+        "memory": {
+          "fg": "#66d9ef"
+        },
+        "error": {
+          "fg": "#f92672"
+        },
+        "input": {
+          "fg": "#f8f8f2"
+        },
+        "cursor": {
+          "fg": "#1e1e1e",
+          "bg": "#f8f8f2"
+        },
+        "thinking": {
+          "fg": "#6c6c6c"
+        },
+        "status": {
+          "fg": "#6c6c6c"
+        },
+        "status_hot": {
+          "fg": "#66d9ef"
+        },
+        "syntax_keyword": {
+          "fg": "#f92672"
+        },
+        "syntax_comment": {
+          "fg": "#6c6c6c"
+        },
+        "syntax_string": {
+          "fg": "#e6db74"
+        },
+        "syntax_atom": {
+          "fg": "#ae81ff"
+        },
+        "syntax_number": {
+          "fg": "#ae81ff"
+        },
+        "syntax_module": {
+          "fg": "#66d9ef"
+        },
+        "syntax_operator": {
+          "fg": "#f92672"
+        },
+        "syntax_default": {
+          "fg": "#f8f8f2"
+        },
+        "code_block": {
+          "fg": "#f8f8f2",
+          "bg": "#1e1e1e"
+        },
+        "code_header": {
+          "fg": "#6c6c6c",
+          "bg": "#1e1e1e"
+        }
+      }
+    },
+    {
+      "id": "monokai",
+      "name": "Monokai",
+      "styles": {
+        "base": {
+          "fg": "#f8f8f2"
+        },
+        "muted": {
+          "fg": "#75715e"
+        },
+        "subtle": {
+          "fg": "#49483e"
+        },
+        "title": {
+          "fg": "#a6e22e"
+        },
+        "panel": {
+          "fg": "#f8f8f2"
+        },
+        "border": {
+          "fg": "#75715e"
+        },
+        "border_hot": {
+          "fg": "#a6e22e"
+        },
+        "user": {
+          "fg": "#a6e22e"
+        },
+        "assistant": {
+          "fg": "#f8f8f2"
+        },
+        "system": {
+          "fg": "#75715e"
+        },
+        "accent": {
+          "fg": "#66d9ef"
+        },
+        "running": {
+          "fg": "#fd971f"
+        },
+        "queued": {
+          "fg": "#ae81ff"
+        },
+        "done": {
+          "fg": "#a6e22e"
+        },
+        "memory": {
+          "fg": "#66d9ef"
+        },
+        "error": {
+          "fg": "#f92672"
+        },
+        "input": {
+          "fg": "#f8f8f2"
+        },
+        "cursor": {
+          "fg": "#272822",
+          "bg": "#f8f8f2"
+        },
+        "thinking": {
+          "fg": "#75715e"
+        },
+        "status": {
+          "fg": "#75715e"
+        },
+        "status_hot": {
+          "fg": "#66d9ef"
+        },
+        "syntax_keyword": {
+          "fg": "#f92672"
+        },
+        "syntax_comment": {
+          "fg": "#75715e"
+        },
+        "syntax_string": {
+          "fg": "#e6db74"
+        },
+        "syntax_atom": {
+          "fg": "#ae81ff"
+        },
+        "syntax_number": {
+          "fg": "#ae81ff"
+        },
+        "syntax_module": {
+          "fg": "#66d9ef"
+        },
+        "syntax_operator": {
+          "fg": "#f92672"
+        },
+        "syntax_default": {
+          "fg": "#f8f8f2"
+        },
+        "code_block": {
+          "fg": "#f8f8f2",
+          "bg": "#272822"
+        },
+        "code_header": {
+          "fg": "#75715e",
+          "bg": "#272822"
+        }
+      }
+    },
+    {
+      "id": "nightfox",
+      "name": "Nightfox",
+      "styles": {
+        "base": {
+          "fg": "#c0c7d5"
+        },
+        "muted": {
+          "fg": "#656e83"
+        },
+        "subtle": {
+          "fg": "#3b4252"
+        },
+        "title": {
+          "fg": "#71bdde"
+        },
+        "panel": {
+          "fg": "#c0c7d5"
+        },
+        "border": {
+          "fg": "#656e83"
+        },
+        "border_hot": {
+          "fg": "#71bdde"
+        },
+        "user": {
+          "fg": "#7fc884"
+        },
+        "assistant": {
+          "fg": "#c0c7d5"
+        },
+        "system": {
+          "fg": "#656e83"
+        },
+        "accent": {
+          "fg": "#71bdde"
+        },
+        "running": {
+          "fg": "#e6b463"
+        },
+        "queued": {
+          "fg": "#b48ed6"
+        },
+        "done": {
+          "fg": "#7fc884"
+        },
+        "memory": {
+          "fg": "#71bdde"
+        },
+        "error": {
+          "fg": "#d65f6c"
+        },
+        "input": {
+          "fg": "#c0c7d5"
+        },
+        "cursor": {
+          "fg": "#242730",
+          "bg": "#71bdde"
+        },
+        "thinking": {
+          "fg": "#656e83"
+        },
+        "status": {
+          "fg": "#656e83"
+        },
+        "status_hot": {
+          "fg": "#71bdde"
+        },
+        "syntax_keyword": {
+          "fg": "#b48ed6"
+        },
+        "syntax_comment": {
+          "fg": "#656e83"
+        },
+        "syntax_string": {
+          "fg": "#7fc884"
+        },
+        "syntax_atom": {
+          "fg": "#e6b463"
+        },
+        "syntax_number": {
+          "fg": "#e6b463"
+        },
+        "syntax_module": {
+          "fg": "#71bdde"
+        },
+        "syntax_operator": {
+          "fg": "#b48ed6"
+        },
+        "syntax_default": {
+          "fg": "#c0c7d5"
+        },
+        "code_block": {
+          "fg": "#c0c7d5",
+          "bg": "#242730"
+        },
+        "code_header": {
+          "fg": "#656e83",
+          "bg": "#242730"
+        }
+      }
+    },
+    {
+      "id": "nord",
+      "name": "Nord",
+      "styles": {
+        "base": {
+          "fg": "#d8dee9"
+        },
+        "muted": {
+          "fg": "#4c566a"
+        },
+        "subtle": {
+          "fg": "#3b4252"
+        },
+        "title": {
+          "fg": "#88c0d0"
+        },
+        "panel": {
+          "fg": "#d8dee9"
+        },
+        "border": {
+          "fg": "#4c566a"
+        },
+        "border_hot": {
+          "fg": "#88c0d0"
+        },
+        "user": {
+          "fg": "#a3be8c"
+        },
+        "assistant": {
+          "fg": "#d8dee9"
+        },
+        "system": {
+          "fg": "#4c566a"
+        },
+        "accent": {
+          "fg": "#88c0d0"
+        },
+        "running": {
+          "fg": "#ebcb8b"
+        },
+        "queued": {
+          "fg": "#b48ead"
+        },
+        "done": {
+          "fg": "#a3be8c"
+        },
+        "memory": {
+          "fg": "#88c0d0"
+        },
+        "error": {
+          "fg": "#bf616a"
+        },
+        "input": {
+          "fg": "#d8dee9"
+        },
+        "cursor": {
+          "fg": "#2e3440",
+          "bg": "#88c0d0"
+        },
+        "thinking": {
+          "fg": "#4c566a"
+        },
+        "status": {
+          "fg": "#4c566a"
+        },
+        "status_hot": {
+          "fg": "#88c0d0"
+        },
+        "syntax_keyword": {
+          "fg": "#88c0d0"
+        },
+        "syntax_comment": {
+          "fg": "#4c566a"
+        },
+        "syntax_string": {
+          "fg": "#a3be8c"
+        },
+        "syntax_atom": {
+          "fg": "#b48ead"
+        },
+        "syntax_number": {
+          "fg": "#ebcb8b"
+        },
+        "syntax_module": {
+          "fg": "#88c0d0"
+        },
+        "syntax_operator": {
+          "fg": "#88c0d0"
+        },
+        "syntax_default": {
+          "fg": "#d8dee9"
+        },
+        "code_block": {
+          "fg": "#d8dee9",
+          "bg": "#2e3440"
+        },
+        "code_header": {
+          "fg": "#4c566a",
+          "bg": "#2e3440"
+        }
+      }
+    },
+    {
+      "id": "ocean",
+      "name": "Ocean",
+      "styles": {
+        "base": {
+          "fg": "#bed2e6"
+        },
+        "muted": {
+          "fg": "#6482a0"
+        },
+        "subtle": {
+          "fg": "#3c5064"
+        },
+        "title": {
+          "fg": "#00b4dc"
+        },
+        "panel": {
+          "fg": "#bed2e6",
+          "bg": "#0c141e"
+        },
+        "border": {
+          "fg": "#0096c8"
+        },
+        "border_hot": {
+          "fg": "#00dcff"
+        },
+        "user": {
+          "fg": "#00c8ff"
+        },
+        "assistant": {
+          "fg": "#bed2e6"
+        },
+        "system": {
+          "fg": "#6482a0"
+        },
+        "accent": {
+          "fg": "#00b4dc"
+        },
+        "running": {
+          "fg": "#64dcff"
+        },
+        "queued": {
+          "fg": "#008cb4"
+        },
+        "done": {
+          "fg": "#00c896"
+        },
+        "memory": {
+          "fg": "#008cb4"
+        },
+        "error": {
+          "fg": "#ff5050"
+        },
+        "input": {
+          "fg": "#bed2e6"
+        },
+        "cursor": {
+          "fg": "#0c141e",
+          "bg": "#00b4dc"
+        },
+        "thinking": {
+          "fg": "#466482"
+        },
+        "status": {
+          "fg": "#6482a0"
+        },
+        "status_hot": {
+          "fg": "#00c8ff"
+        },
+        "syntax_keyword": {
+          "fg": "#00b4dc"
+        },
+        "syntax_comment": {
+          "fg": "#3c5064"
+        },
+        "syntax_string": {
+          "fg": "#00c896"
+        },
+        "syntax_atom": {
+          "fg": "#00dcff"
+        },
+        "syntax_number": {
+          "fg": "#64c8ff"
+        },
+        "syntax_module": {
+          "fg": "#00a0c8"
+        },
+        "syntax_operator": {
+          "fg": "#7896b4"
+        },
+        "syntax_default": {
+          "fg": "#bed2e6"
+        },
+        "code_block": {
+          "fg": "#00dcc8",
+          "bg": "#080f16"
+        },
+        "code_header": {
+          "fg": "#0096c8",
+          "bg": "#080f16"
+        }
+      }
+    },
+    {
+      "id": "one_dark",
+      "name": "OneDark",
+      "styles": {
+        "base": {
+          "fg": "#abb2bf"
+        },
+        "muted": {
+          "fg": "#5c6370"
+        },
+        "subtle": {
+          "fg": "#383c47"
+        },
+        "title": {
+          "fg": "#61afef"
+        },
+        "panel": {
+          "fg": "#abb2bf"
+        },
+        "border": {
+          "fg": "#5c6370"
+        },
+        "border_hot": {
+          "fg": "#61afef"
+        },
+        "user": {
+          "fg": "#98c379"
+        },
+        "assistant": {
+          "fg": "#abb2bf"
+        },
+        "system": {
+          "fg": "#5c6370"
+        },
+        "accent": {
+          "fg": "#61afef"
+        },
+        "running": {
+          "fg": "#e5c07b"
+        },
+        "queued": {
+          "fg": "#c678dd"
+        },
+        "done": {
+          "fg": "#98c379"
+        },
+        "memory": {
+          "fg": "#56b6c2"
+        },
+        "error": {
+          "fg": "#e06c75"
+        },
+        "input": {
+          "fg": "#abb2bf"
+        },
+        "cursor": {
+          "fg": "#282c34",
+          "bg": "#61afef"
+        },
+        "thinking": {
+          "fg": "#5c6370"
+        },
+        "status": {
+          "fg": "#5c6370"
+        },
+        "status_hot": {
+          "fg": "#61afef"
+        },
+        "syntax_keyword": {
+          "fg": "#c678dd"
+        },
+        "syntax_comment": {
+          "fg": "#5c6370"
+        },
+        "syntax_string": {
+          "fg": "#98c379"
+        },
+        "syntax_atom": {
+          "fg": "#d19a66"
+        },
+        "syntax_number": {
+          "fg": "#d19a66"
+        },
+        "syntax_module": {
+          "fg": "#e5c07b"
+        },
+        "syntax_operator": {
+          "fg": "#c678dd"
+        },
+        "syntax_default": {
+          "fg": "#abb2bf"
+        },
+        "code_block": {
+          "fg": "#abb2bf",
+          "bg": "#282c34"
+        },
+        "code_header": {
+          "fg": "#5c6370",
+          "bg": "#282c34"
+        }
+      }
+    },
+    {
+      "id": "palenight",
+      "name": "Palenight",
+      "styles": {
+        "base": {
+          "fg": "#a6accd"
+        },
+        "muted": {
+          "fg": "#585d78"
+        },
+        "subtle": {
+          "fg": "#373b53"
+        },
+        "title": {
+          "fg": "#82aaff"
+        },
+        "panel": {
+          "fg": "#a6accd"
+        },
+        "border": {
+          "fg": "#585d78"
+        },
+        "border_hot": {
+          "fg": "#82aaff"
+        },
+        "user": {
+          "fg": "#c3e88d"
+        },
+        "assistant": {
+          "fg": "#a6accd"
+        },
+        "system": {
+          "fg": "#585d78"
+        },
+        "accent": {
+          "fg": "#82aaff"
+        },
+        "running": {
+          "fg": "#ffcb6b"
+        },
+        "queued": {
+          "fg": "#c792ea"
+        },
+        "done": {
+          "fg": "#c3e88d"
+        },
+        "memory": {
+          "fg": "#82aaff"
+        },
+        "error": {
+          "fg": "#e06c75"
+        },
+        "input": {
+          "fg": "#a6accd"
+        },
+        "cursor": {
+          "fg": "#232634",
+          "bg": "#82aaff"
+        },
+        "thinking": {
+          "fg": "#585d78"
+        },
+        "status": {
+          "fg": "#585d78"
+        },
+        "status_hot": {
+          "fg": "#82aaff"
+        },
+        "syntax_keyword": {
+          "fg": "#c792ea"
+        },
+        "syntax_comment": {
+          "fg": "#585d78"
+        },
+        "syntax_string": {
+          "fg": "#c3e88d"
+        },
+        "syntax_atom": {
+          "fg": "#ffcb6b"
+        },
+        "syntax_number": {
+          "fg": "#ffcb6b"
+        },
+        "syntax_module": {
+          "fg": "#82aaff"
+        },
+        "syntax_operator": {
+          "fg": "#c792ea"
+        },
+        "syntax_default": {
+          "fg": "#a6accd"
+        },
+        "code_block": {
+          "fg": "#a6accd",
+          "bg": "#232634"
+        },
+        "code_header": {
+          "fg": "#585d78",
+          "bg": "#232634"
+        }
+      }
+    },
+    {
+      "id": "retro_terminal",
+      "name": "RetroTerminal",
+      "styles": {
+        "base": {
+          "fg": "#c8b478"
+        },
+        "muted": {
+          "fg": "#8c7846"
+        },
+        "subtle": {
+          "fg": "#504628"
+        },
+        "title": {
+          "fg": "#ffdc50"
+        },
+        "panel": {
+          "fg": "#c8b478",
+          "bg": "#14120a"
+        },
+        "border": {
+          "fg": "#b4a050"
+        },
+        "border_hot": {
+          "fg": "#ffdc50"
+        },
+        "user": {
+          "fg": "#ffdc50"
+        },
+        "assistant": {
+          "fg": "#c8b478"
+        },
+        "system": {
+          "fg": "#8c7846"
+        },
+        "accent": {
+          "fg": "#ffdc50"
+        },
+        "running": {
+          "fg": "#fff096"
+        },
+        "queued": {
+          "fg": "#c8b43c"
+        },
+        "done": {
+          "fg": "#78dc50"
+        },
+        "memory": {
+          "fg": "#c8b43c"
+        },
+        "error": {
+          "fg": "#ff5028"
+        },
+        "input": {
+          "fg": "#c8b478"
+        },
+        "cursor": {
+          "fg": "#14120a",
+          "bg": "#ffdc50"
+        },
+        "thinking": {
+          "fg": "#645a32"
+        },
+        "status": {
+          "fg": "#8c7846"
+        },
+        "status_hot": {
+          "fg": "#ffdc50"
+        },
+        "syntax_keyword": {
+          "fg": "#ffdc50"
+        },
+        "syntax_comment": {
+          "fg": "#504628"
+        },
+        "syntax_string": {
+          "fg": "#b4dc50"
+        },
+        "syntax_atom": {
+          "fg": "#ffc83c"
+        },
+        "syntax_number": {
+          "fg": "#dcc864"
+        },
+        "syntax_module": {
+          "fg": "#fff078"
+        },
+        "syntax_operator": {
+          "fg": "#a08c5a"
+        },
+        "syntax_default": {
+          "fg": "#c8b478"
+        },
+        "code_block": {
+          "fg": "#b4dc50",
+          "bg": "#0e0c07"
+        },
+        "code_header": {
+          "fg": "#b4a050",
+          "bg": "#0e0c07"
+        }
+      }
+    },
+    {
+      "id": "rose_pine",
+      "name": "RosePine",
+      "styles": {
+        "base": {
+          "fg": "#e0def4"
+        },
+        "muted": {
+          "fg": "#6e6a86"
+        },
+        "subtle": {
+          "fg": "#413e52"
+        },
+        "title": {
+          "fg": "#ebbcba"
+        },
+        "panel": {
+          "fg": "#e0def4"
+        },
+        "border": {
+          "fg": "#6e6a86"
+        },
+        "border_hot": {
+          "fg": "#ebbcba"
+        },
+        "user": {
+          "fg": "#31cf8b"
+        },
+        "assistant": {
+          "fg": "#e0def4"
+        },
+        "system": {
+          "fg": "#6e6a86"
+        },
+        "accent": {
+          "fg": "#ebbcba"
+        },
+        "running": {
+          "fg": "#f6c177"
+        },
+        "queued": {
+          "fg": "#c4a7e7"
+        },
+        "done": {
+          "fg": "#31cf8b"
+        },
+        "memory": {
+          "fg": "#9ccfd8"
+        },
+        "error": {
+          "fg": "#eb6f92"
+        },
+        "input": {
+          "fg": "#e0def4"
+        },
+        "cursor": {
+          "fg": "#191724",
+          "bg": "#ebbcba"
+        },
+        "thinking": {
+          "fg": "#6e6a86"
+        },
+        "status": {
+          "fg": "#6e6a86"
+        },
+        "status_hot": {
+          "fg": "#ebbcba"
+        },
+        "syntax_keyword": {
+          "fg": "#c4a7e7"
+        },
+        "syntax_comment": {
+          "fg": "#6e6a86"
+        },
+        "syntax_string": {
+          "fg": "#31cf8b"
+        },
+        "syntax_atom": {
+          "fg": "#f6c177"
+        },
+        "syntax_number": {
+          "fg": "#f6c177"
+        },
+        "syntax_module": {
+          "fg": "#ebbcba"
+        },
+        "syntax_operator": {
+          "fg": "#c4a7e7"
+        },
+        "syntax_default": {
+          "fg": "#e0def4"
+        },
+        "code_block": {
+          "fg": "#e0def4",
+          "bg": "#191724"
+        },
+        "code_header": {
+          "fg": "#6e6a86",
+          "bg": "#191724"
+        }
+      }
+    },
+    {
+      "id": "solarized",
+      "name": "Solarized",
+      "styles": {
+        "base": {
+          "fg": "#839496"
+        },
+        "muted": {
+          "fg": "#586e75"
+        },
+        "subtle": {
+          "fg": "#2a363d"
+        },
+        "title": {
+          "fg": "#268bd2"
+        },
+        "panel": {
+          "fg": "#839496"
+        },
+        "border": {
+          "fg": "#586e75"
+        },
+        "border_hot": {
+          "fg": "#268bd2"
+        },
+        "user": {
+          "fg": "#859900"
+        },
+        "assistant": {
+          "fg": "#839496"
+        },
+        "system": {
+          "fg": "#586e75"
+        },
+        "accent": {
+          "fg": "#268bd2"
+        },
+        "running": {
+          "fg": "#b58900"
+        },
+        "queued": {
+          "fg": "#6c71c4"
+        },
+        "done": {
+          "fg": "#859900"
+        },
+        "memory": {
+          "fg": "#268bd2"
+        },
+        "error": {
+          "fg": "#dc322f"
+        },
+        "input": {
+          "fg": "#839496"
+        },
+        "cursor": {
+          "fg": "#002b36",
+          "bg": "#268bd2"
+        },
+        "thinking": {
+          "fg": "#586e75"
+        },
+        "status": {
+          "fg": "#586e75"
+        },
+        "status_hot": {
+          "fg": "#268bd2"
+        },
+        "syntax_keyword": {
+          "fg": "#268bd2"
+        },
+        "syntax_comment": {
+          "fg": "#586e75"
+        },
+        "syntax_string": {
+          "fg": "#859900"
+        },
+        "syntax_atom": {
+          "fg": "#6c71c4"
+        },
+        "syntax_number": {
+          "fg": "#b58900"
+        },
+        "syntax_module": {
+          "fg": "#268bd2"
+        },
+        "syntax_operator": {
+          "fg": "#268bd2"
+        },
+        "syntax_default": {
+          "fg": "#839496"
+        },
+        "code_block": {
+          "fg": "#839496",
+          "bg": "#002b36"
+        },
+        "code_header": {
+          "fg": "#586e75",
+          "bg": "#002b36"
+        }
+      }
+    },
+    {
+      "id": "sunset",
+      "name": "Sunset",
+      "styles": {
+        "base": {
+          "fg": "#e6c8b4"
+        },
+        "muted": {
+          "fg": "#a07864"
+        },
+        "subtle": {
+          "fg": "#64463c"
+        },
+        "title": {
+          "fg": "#ff8c32"
+        },
+        "panel": {
+          "fg": "#e6c8b4",
+          "bg": "#1e1419"
+        },
+        "border": {
+          "fg": "#ff643c"
+        },
+        "border_hot": {
+          "fg": "#ffb432"
+        },
+        "user": {
+          "fg": "#ffb432"
+        },
+        "assistant": {
+          "fg": "#e6c8b4"
+        },
+        "system": {
+          "fg": "#a07864"
+        },
+        "accent": {
+          "fg": "#ff643c"
+        },
+        "running": {
+          "fg": "#ffc850"
+        },
+        "queued": {
+          "fg": "#c87850"
+        },
+        "done": {
+          "fg": "#78c864"
+        },
+        "memory": {
+          "fg": "#c87850"
+        },
+        "error": {
+          "fg": "#ff3c28"
+        },
+        "input": {
+          "fg": "#e6c8b4"
+        },
+        "cursor": {
+          "fg": "#1e1419",
+          "bg": "#ff8c32"
+        },
+        "thinking": {
+          "fg": "#785a46"
+        },
+        "status": {
+          "fg": "#a07864"
+        },
+        "status_hot": {
+          "fg": "#ff8c32"
+        },
+        "syntax_keyword": {
+          "fg": "#ff643c"
+        },
+        "syntax_comment": {
+          "fg": "#64463c"
+        },
+        "syntax_string": {
+          "fg": "#ffc850"
+        },
+        "syntax_atom": {
+          "fg": "#ff8c32"
+        },
+        "syntax_number": {
+          "fg": "#c87850"
+        },
+        "syntax_module": {
+          "fg": "#ffb464"
+        },
+        "syntax_operator": {
+          "fg": "#b48c78"
+        },
+        "syntax_default": {
+          "fg": "#e6c8b4"
+        },
+        "code_block": {
+          "fg": "#ffc850",
+          "bg": "#140f12"
+        },
+        "code_header": {
+          "fg": "#ff643c",
+          "bg": "#140f12"
+        }
+      }
+    },
+    {
+      "id": "tokyo_night",
+      "name": "TokyoNight",
+      "styles": {
+        "base": {
+          "fg": "#c0caf5"
+        },
+        "muted": {
+          "fg": "#565f89"
+        },
+        "subtle": {
+          "fg": "#363e5c"
+        },
+        "title": {
+          "fg": "#7aa2f7"
+        },
+        "panel": {
+          "fg": "#c0caf5"
+        },
+        "border": {
+          "fg": "#565f89"
+        },
+        "border_hot": {
+          "fg": "#7aa2f7"
+        },
+        "user": {
+          "fg": "#9ece6a"
+        },
+        "assistant": {
+          "fg": "#c0caf5"
+        },
+        "system": {
+          "fg": "#565f89"
+        },
+        "accent": {
+          "fg": "#7aa2f7"
+        },
+        "running": {
+          "fg": "#e0af68"
+        },
+        "queued": {
+          "fg": "#bb9af7"
+        },
+        "done": {
+          "fg": "#9ece6a"
+        },
+        "memory": {
+          "fg": "#7aa2f7"
+        },
+        "error": {
+          "fg": "#f7768e"
+        },
+        "input": {
+          "fg": "#c0caf5"
+        },
+        "cursor": {
+          "fg": "#1a1b2e",
+          "bg": "#7aa2f7"
+        },
+        "thinking": {
+          "fg": "#565f89"
+        },
+        "status": {
+          "fg": "#565f89"
+        },
+        "status_hot": {
+          "fg": "#7aa2f7"
+        },
+        "syntax_keyword": {
+          "fg": "#7aa2f7"
+        },
+        "syntax_comment": {
+          "fg": "#565f89"
+        },
+        "syntax_string": {
+          "fg": "#9ece6a"
+        },
+        "syntax_atom": {
+          "fg": "#bb9af7"
+        },
+        "syntax_number": {
+          "fg": "#e0af68"
+        },
+        "syntax_module": {
+          "fg": "#7aa2f7"
+        },
+        "syntax_operator": {
+          "fg": "#7aa2f7"
+        },
+        "syntax_default": {
+          "fg": "#c0caf5"
+        },
+        "code_block": {
+          "fg": "#c0caf5",
+          "bg": "#1a1b2e"
+        },
+        "code_header": {
+          "fg": "#565f89",
+          "bg": "#1a1b2e"
+        }
+      }
+    },
+    {
+      "id": "tron",
+      "name": "Tron",
+      "styles": {
+        "base": {},
+        "muted": {},
+        "subtle": {},
+        "title": {},
+        "panel": {},
+        "border": {},
+        "border_hot": {},
+        "user": {},
+        "assistant": {},
+        "system": {},
+        "accent": {},
+        "running": {},
+        "queued": {},
+        "done": {
+          "fg": "#50ffbe"
+        },
+        "memory": {},
+        "error": {},
+        "input": {},
+        "cursor": {},
+        "thinking": {},
+        "status": {},
+        "status_hot": {},
+        "syntax_keyword": {},
+        "syntax_comment": {},
+        "syntax_string": {
+          "fg": "#50ffbe"
+        },
+        "syntax_atom": {},
+        "syntax_number": {},
+        "syntax_module": {
+          "fg": "#91e0ff"
+        },
+        "syntax_operator": {},
+        "syntax_default": {},
+        "code_block": {},
+        "code_header": {}
+      }
+    },
+    {
+      "id": "volcanic",
+      "name": "Volcanic",
+      "styles": {
+        "base": {
+          "fg": "#dcbeaa"
+        },
+        "muted": {
+          "fg": "#966450"
+        },
+        "subtle": {
+          "fg": "#5a372d"
+        },
+        "title": {
+          "fg": "#ff5000"
+        },
+        "panel": {
+          "fg": "#dcbeaa",
+          "bg": "#190c08"
+        },
+        "border": {
+          "fg": "#c83c00"
+        },
+        "border_hot": {
+          "fg": "#ff7800"
+        },
+        "user": {
+          "fg": "#ffa03c"
+        },
+        "assistant": {
+          "fg": "#dcbeaa"
+        },
+        "system": {
+          "fg": "#966450"
+        },
+        "accent": {
+          "fg": "#ff5000"
+        },
+        "running": {
+          "fg": "#ffc83c"
+        },
+        "queued": {
+          "fg": "#c86428"
+        },
+        "done": {
+          "fg": "#64c864"
+        },
+        "memory": {
+          "fg": "#c86428"
+        },
+        "error": {
+          "fg": "#ff2800"
+        },
+        "input": {
+          "fg": "#dcbeaa"
+        },
+        "cursor": {
+          "fg": "#190c08",
+          "bg": "#ff5000"
+        },
+        "thinking": {
+          "fg": "#6e4632"
+        },
+        "status": {
+          "fg": "#966450"
+        },
+        "status_hot": {
+          "fg": "#ff7800"
+        },
+        "syntax_keyword": {
+          "fg": "#ff5000"
+        },
+        "syntax_comment": {
+          "fg": "#5a372d"
+        },
+        "syntax_string": {
+          "fg": "#ffc83c"
+        },
+        "syntax_atom": {
+          "fg": "#ff7800"
+        },
+        "syntax_number": {
+          "fg": "#ffa03c"
+        },
+        "syntax_module": {
+          "fg": "#ff8c28"
+        },
+        "syntax_operator": {
+          "fg": "#aa7864"
+        },
+        "syntax_default": {
+          "fg": "#dcbeaa"
+        },
+        "code_block": {
+          "fg": "#ffa03c",
+          "bg": "#120805"
+        },
+        "code_header": {
+          "fg": "#c83c00",
+          "bg": "#120805"
+        }
+      }
+    },
+    {
+      "id": "zenburn",
+      "name": "Zenburn",
+      "styles": {
+        "base": {
+          "fg": "#dcdccc"
+        },
+        "muted": {
+          "fg": "#888878"
+        },
+        "subtle": {
+          "fg": "#4c4c44"
+        },
+        "title": {
+          "fg": "#ccaa88"
+        },
+        "panel": {
+          "fg": "#dcdccc"
+        },
+        "border": {
+          "fg": "#888878"
+        },
+        "border_hot": {
+          "fg": "#ccaa88"
+        },
+        "user": {
+          "fg": "#ccccaa"
+        },
+        "assistant": {
+          "fg": "#dcdccc"
+        },
+        "system": {
+          "fg": "#888878"
+        },
+        "accent": {
+          "fg": "#ccaa88"
+        },
+        "running": {
+          "fg": "#dcaa66"
+        },
+        "queued": {
+          "fg": "#aaaacc"
+        },
+        "done": {
+          "fg": "#aacc88"
+        },
+        "memory": {
+          "fg": "#88cccc"
+        },
+        "error": {
+          "fg": "#cc6666"
+        },
+        "input": {
+          "fg": "#dcdccc"
+        },
+        "cursor": {
+          "fg": "#32322d",
+          "bg": "#ccaa88"
+        },
+        "thinking": {
+          "fg": "#888878"
+        },
+        "status": {
+          "fg": "#888878"
+        },
+        "status_hot": {
+          "fg": "#ccaa88"
+        },
+        "syntax_keyword": {
+          "fg": "#dcaa66"
+        },
+        "syntax_comment": {
+          "fg": "#888878"
+        },
+        "syntax_string": {
+          "fg": "#aacc88"
+        },
+        "syntax_atom": {
+          "fg": "#aaaacc"
+        },
+        "syntax_number": {
+          "fg": "#88cccc"
+        },
+        "syntax_module": {
+          "fg": "#ccaa88"
+        },
+        "syntax_operator": {
+          "fg": "#dcaa66"
+        },
+        "syntax_default": {
+          "fg": "#dcdccc"
+        },
+        "code_block": {
+          "fg": "#dcdccc",
+          "bg": "#32322d"
+        },
+        "code_header": {
+          "fg": "#888878",
+          "bg": "#32322d"
+        }
+      }
+    }
+  ]
+}

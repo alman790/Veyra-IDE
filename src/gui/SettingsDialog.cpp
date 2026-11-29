@@ -85,8 +85,8 @@ SettingsDialog::SettingsDialog(QWidget* parent, std::function<void()> applied)
     appearance->addRow(UiLanguage::tr("Interface language"), uiLanguage);
     auto* theme = new QComboBox;
     theme->setObjectName("settingsTheme");
-    for (auto id : {"darcula", "light", "high-contrast"})
-        theme->addItem(tsui::ThemeManager::displayName(tsui::ThemeManager::fromKey(id)), id);
+    for (auto value : tsui::ThemeManager::themes())
+        theme->addItem(tsui::ThemeManager::displayName(value), tsui::ThemeManager::key(value));
     theme->setCurrentIndex(std::max(0, theme->findData(prefs.value("appearance/theme", "darcula"))));
     appearance->addRow(UiLanguage::tr("Theme"), theme);
     spin(appearance, UiLanguage::tr("UI scale, %"), "appearance/uiScale", 100, 85, 200);

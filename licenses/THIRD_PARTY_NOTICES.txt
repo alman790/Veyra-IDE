@@ -32,3 +32,7 @@ Recorded dependency inventory
 Package-specific COPYRIGHT, COPYING, LICENSE, AUTHORS, NOTICE, formula, and SBOM files are retained under dependencies/ where available. The Qt source URL and Homebrew patches are recorded in the saved qtbase formula. Qt copyright and component license details are also recorded in qtbase-6.12.0.spdx.
 
 GNU license texts: https://www.gnu.org/licenses/lgpl-3.0.txt and https://www.gnu.org/licenses/gpl-3.0.txt.
+
+Beamcore is bundled from revision b3fdf3f68f821859a9c717e41c7a54312c506991 under MIT (Beamcore.txt). Its release includes Erlang/OTP (Erlang-OTP.txt), and dependency notices collected in the runtime licenses directory. OpenSSL notices for the macOS OTP runtime are in OpenSSL.txt.
+
+The terminal emulator uses libvterm 0.3.3 under MIT (libvterm.txt). Source provenance is recorded in third_party/libvterm/ORIGIN.

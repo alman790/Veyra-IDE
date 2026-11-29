@@ -1,6 +1,7 @@
 #pragma once
 #include <QColor>
 #include <QFont>
+#include <QList>
 #include <QString>
 
 namespace tsui {
@@ -27,6 +28,8 @@ enum class Role {
 
 class ThemeManager {
   public:
+    static QList<Theme> themes();
+    static QColor syntaxColor(const QString& role, const QColor& fallback);
     static double scale() noexcept;
     static void setScale(double value);
     static bool isLight() noexcept;

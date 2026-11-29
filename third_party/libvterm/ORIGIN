@@ -1,0 +1,4 @@
+libvterm 0.3.3
+https://www.leonerd.org.uk/code/libvterm/libvterm-0.3.3.tar.gz
+License: MIT; see licenses/libvterm.txt.
+Vendored include and src directories. C sources are formatted with the repository style.

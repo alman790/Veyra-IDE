@@ -42,7 +42,9 @@ int main(int argc, char** argv) {
     QTemporaryDir temporary;
     QSettings::setDefaultFormat(QSettings::IniFormat);
     QSettings::setPath(QSettings::IniFormat, QSettings::UserScope, temporary.path());
-    const auto executable = BeamcoreClient::executable();
+    const auto executable = qEnvironmentVariableIsSet("VEYRA_TEST_BEAMCORE")
+                                ? qEnvironmentVariable("VEYRA_TEST_BEAMCORE")
+                                : BeamcoreClient::executable();
     if (executable.isEmpty()) {
         std::cout << "SKIP: Beamcore release runtime is not installed\n";
         return 77;

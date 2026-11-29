@@ -1,7 +1,11 @@
 #include "ThemeManager.hpp"
 #include "GlassSurfaces.hpp"
 #include <QApplication>
+#include <QFile>
 #include <QFontDatabase>
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <QPalette>
 #include <QRegularExpression>
 #include <QSettings>
@@ -16,11 +20,47 @@ Theme selected = Theme::Darcula;
 double uiScale = 1.0;
 
 struct Palette {
-    const char *window, *sidebar, *surface, *raised, *border, *text, *muted, *accent, *accentSoft, *editor,
-        *selection, *good, *warning, *error, *grid, *currentLine, *barText;
+    QString window, sidebar, surface, raised, border, text, muted, accent, accentSoft, editor, selection,
+        good, warning, error, grid, currentLine, barText;
 };
 
+const QJsonArray& importedThemes() {
+    static const QJsonArray themes = [] {
+        QFile file(":/themes/beamcore.json");
+        if (!file.open(QIODevice::ReadOnly))
+            return QJsonArray{};
+        return QJsonDocument::fromJson(file.readAll()).object().value("themes").toArray();
+    }();
+    return themes;
+}
+
+QJsonObject imported(tsui::Theme theme) {
+    const auto index = static_cast<int>(theme) - 100;
+    return index >= 0 && index < importedThemes().size() ? importedThemes()[index].toObject() : QJsonObject{};
+}
+
+QString styleColor(const QJsonObject& styles, const QString& role, const char* component,
+                   const QString& fallback) {
+    auto text = styles.value(role).toObject().value(component).toString();
+    static const QMap<QString, QString> ansi = {
+        {"black", "#181818"},  {"white", "#eeeeee"},    {"red", "#e06c75"},     {"green", "#98c379"},
+        {"yellow", "#e5c07b"}, {"blue", "#61afef"},     {"magenta", "#c678dd"}, {"cyan", "#56b6c2"},
+        {"gray", "#999999"},   {"dark_gray", "#666666"}};
+    if (ansi.contains(text))
+        text = ansi.value(text);
+    return QColor(text).isValid() ? text : fallback;
+}
+
+QString blend(const QString& base, const QString& tint, double weight) {
+    QColor a(base), b(tint);
+    return QColor::fromRgbF(a.redF() * (1 - weight) + b.redF() * weight,
+                            a.greenF() * (1 - weight) + b.greenF() * weight,
+                            a.blueF() * (1 - weight) + b.blueF() * weight)
+        .name();
+}
+
 const Palette& palette() {
+
     static const Palette dark = {"#2B2D30", "#25262B", "#303136", "#37393E", "#41434A", "#DCE0E5",
                                  "#9CA1AA", "#85A7F8", "#303E60", "#1E1F22", "#334A64", "#65B58E",
                                  "#DBAD66", "#E27C83", "#3B3D43", "#30343C", "#142033"};
@@ -30,6 +70,33 @@ const Palette& palette() {
     static const Palette contrast = {"#101216", "#16181D", "#1B1E23", "#24272D", "#858C9A", "#FFFFFF",
                                      "#D6DBE2", "#93C5FD", "#263F5B", "#101216", "#305A85", "#A0F0BE",
                                      "#FFE08A", "#FF9CA4", "#505760", "#263646", "#081421"};
+    static Palette themed;
+    const auto spec = imported(selected);
+    if (!spec.isEmpty()) {
+        const auto styles = spec.value("styles").toObject();
+        const auto bg = styleColor(styles, "code_block", "bg", "#181a20");
+        const auto fg = styleColor(styles, "base", "fg", "#dce0e5");
+        const auto accent = styleColor(styles, "accent", "fg", "#85a7f8");
+        const auto surface = blend(bg, fg, .05);
+        themed = {surface,
+                  blend(bg, fg, .025),
+                  blend(bg, fg, .07),
+                  blend(bg, fg, .11),
+                  blend(bg, fg, .22),
+                  fg,
+                  styleColor(styles, "muted", "fg", blend(bg, fg, .62)),
+                  accent,
+                  blend(bg, accent, .20),
+                  bg,
+                  blend(bg, accent, .32),
+                  styleColor(styles, "success", "fg", "#65b58e"),
+                  styleColor(styles, "warning", "fg", "#dbad66"),
+                  styleColor(styles, "error", "fg", "#e27c83"),
+                  blend(bg, fg, .12),
+                  blend(bg, accent, .10),
+                  QColor(accent).lightnessF() > .55 ? "#101820" : "#ffffff"};
+        return themed;
+    }
     return selected == Theme::Light ? light : selected == Theme::HighContrast ? contrast : dark;
 }
 
@@ -103,6 +170,10 @@ QListWidget::item:selected {background:${selection};color:${text};}
 CodeEditor,QPlainTextEdit#codeEditor,QPlainTextEdit#ideConsole {background:${editor};color:${text};border:0;selection-background-color:${selection};padding:10px;font-family:"${mono}";font-size:14px;}
 QPlainTextEdit#codeEditor QWidget {font-family:"${mono}";}
 QPlainTextEdit#agentQuestion,QPlainTextEdit#agentPatchPreview {background:${editor};color:${text};border:1px solid ${border};border-radius:6px;padding:7px;selection-background-color:${selection};}
+TerminalView#terminalOutput {font-family:"${mono}";font-size:13px;}
+QTextBrowser#agentDiscussion {background:${editor};color:${text};border:1px solid ${border};border-radius:10px;padding:12px;selection-background-color:${selection};}
+QWidget#terminalHeader {background:${sidebar};border-bottom:1px solid ${border};}
+QWidget#terminalHeader QPushButton {padding:2px 8px;min-height:20px;}
 QPlainTextEdit#agentPatchPreview {font-family:"${mono}";}
 QPlainTextEdit#agentQuestion:focus {border-color:${accent};}
 QScrollBar:vertical {background:transparent;width:10px;border:0;}
@@ -167,25 +238,25 @@ QWidget#sidebar QToolButton:checked {background:${selection};border-color:${bord
                                         QFontDatabase::systemFont(QFontDatabase::FixedFont).family())
                                  .toString());
     const Palette& p = palette();
-    const std::pair<const char*, const char*> vars[] = {{"window", p.window},
-                                                        {"sidebar", p.sidebar},
-                                                        {"surface", p.surface},
-                                                        {"raised", p.raised},
-                                                        {"border", p.border},
-                                                        {"text", p.text},
-                                                        {"muted", p.muted},
-                                                        {"accent", p.accent},
-                                                        {"accentSoft", p.accentSoft},
-                                                        {"editor", p.editor},
-                                                        {"selection", p.selection},
-                                                        {"good", p.good},
-                                                        {"warning", p.warning},
-                                                        {"error", p.error},
-                                                        {"grid", p.grid},
-                                                        {"currentLine", p.currentLine},
-                                                        {"barText", p.barText}};
+    const std::pair<const char*, QString> vars[] = {{"window", p.window},
+                                                    {"sidebar", p.sidebar},
+                                                    {"surface", p.surface},
+                                                    {"raised", p.raised},
+                                                    {"border", p.border},
+                                                    {"text", p.text},
+                                                    {"muted", p.muted},
+                                                    {"accent", p.accent},
+                                                    {"accentSoft", p.accentSoft},
+                                                    {"editor", p.editor},
+                                                    {"selection", p.selection},
+                                                    {"good", p.good},
+                                                    {"warning", p.warning},
+                                                    {"error", p.error},
+                                                    {"grid", p.grid},
+                                                    {"currentLine", p.currentLine},
+                                                    {"barText", p.barText}};
     for (const auto& [name, value] : vars)
-        sheet.replace("${" + QString::fromLatin1(name) + "}", QString::fromLatin1(value));
+        sheet.replace("${" + QString::fromLatin1(name) + "}", value);
     return sheet;
 }
 }
@@ -200,7 +271,7 @@ void ThemeManager::setScale(double value) {
 }
 
 bool ThemeManager::isLight() noexcept {
-    return selected == Theme::Light;
+    return QColor(palette().editor).lightnessF() > .6;
 }
 
 QFont ThemeManager::font(int pixels, QFont::Weight weight) {
@@ -277,15 +348,35 @@ void ThemeManager::apply(Theme theme) {
     qApp->setStyleSheet(stylesheet());
 }
 
+QList<Theme> ThemeManager::themes() {
+    QList<Theme> result{Theme::Darcula, Theme::Light, Theme::HighContrast};
+    for (int i = 0; i < importedThemes().size(); ++i)
+        result.append(static_cast<Theme>(100 + i));
+    return result;
+}
+
+QColor ThemeManager::syntaxColor(const QString& role, const QColor& fallback) {
+    return QColor(styleColor(imported(selected).value("styles").toObject(), role, "fg", fallback.name()));
+}
+
 QString ThemeManager::key(Theme theme) {
+    const auto spec = imported(theme);
+    if (!spec.isEmpty())
+        return "beamcore/" + spec.value("id").toString();
     return theme == Theme::Light ? "light" : theme == Theme::HighContrast ? "high-contrast" : "darcula";
 }
 
 Theme ThemeManager::fromKey(const QString& key) {
+    for (auto theme : themes())
+        if (static_cast<int>(theme) >= 100 && ThemeManager::key(theme) == key)
+            return theme;
     return key == "light" ? Theme::Light : key == "high-contrast" ? Theme::HighContrast : Theme::Darcula;
 }
 
 QString ThemeManager::displayName(Theme theme) {
+    const auto spec = imported(theme);
+    if (!spec.isEmpty())
+        return "Beamcore · " + spec.value("name").toString();
     return theme == Theme::Light ? "Light" : theme == Theme::HighContrast ? "High Contrast" : "Darcula";
 }
 }

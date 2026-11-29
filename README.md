@@ -63,8 +63,8 @@ Verify downloads against `SHA256SUMS.txt` attached to the release. Linux package
 - **Native debugging:** LLDB breakpoints, stepping, call stacks, local variables, expression evaluation, and program input/output.
 - **Thread review:** live source diagnostics and localized recommendations, with optional local model ranking.
 - **Local inference:** Qwen2.5-Coder 0.5B in Q4_K_M format, approximately 491 MB, executed in-process through llama.cpp. Inline completion uses native fill-in-the-middle tokens, where supported, and stops at the first completed line. The runtime retains at most two contexts and reuses matching prompt prefixes in memory. No model service is required. Inline suggestions are accepted with Tab and dismissed with Escape.
-- **Project agent:** contextual questions and reviewed repair proposals using the active buffer, selected code, neighboring files, adapter-defined project configuration, SDK information and available compiler/LSP diagnostics. Uses bundled Qwen locally or API providers configured directly in Veyra through the optional Beamcore runtime.
-- **Interface:** dark theme, configurable shortcuts, and English/Russian localization. A fresh installation starts in English.
+- **Project agent:** contextual questions and reviewed repair proposals using the active buffer, selected code, neighboring files, adapter-defined project configuration, SDK information and available compiler/LSP diagnostics. Uses bundled Qwen locally or API providers configured directly in Veyra through the bundled Beamcore runtime.
+- **Interface:** 31 Beamcore themes alongside the native dark, light and high-contrast themes, configurable shortcuts, and English/Russian localization. A fresh installation starts in English.
 
 ### Local model measurements
 
@@ -123,9 +123,13 @@ Open **Code → Project agent** (`Alt+7`) or use the chat button in the tool rai
 
 **Bundled Qwen** runs inside Veyra with an 8,192-token context window. It requires no API key or background model server. Identifier corrections are drawn from project code and ranked by Qwen; broader proposals use constrained generation. The 0.5B model is suited to focused questions and small repairs; use a larger model through a provider for difficult refactoring or broad architectural work.
 
-To use [Beamcore](https://github.com/beamcore/agent), install its release runtime, then select **Configure…** in the agent panel. Add a provider name, API endpoint, model and authentication key directly in Veyra. The runtime executable can be selected in the same dialog if `beamcore` is not on PATH. Veyra launches the runtime on demand through its `eval` interface and an IDE-owned adapter. Provider settings persist in Veyra's private configuration, with credentials encrypted by Beamcore. An existing Beamcore configuration is imported on first use; the original configuration and Beamcore repository are not modified. API keys are not stored in project files. The integration is tested against Beamcore 1.0.0's provider and chat APIs.
+[Beamcore](https://github.com/beamcore/agent) ships with the application, including its Erlang runtime. No separate agent installation is required. In **Project agent**, use **Review** for contextual answers and proposed buffer edits. **Configure…** manages API endpoints, models and encrypted credentials within Veyra.
 
-When Beamcore is available, the same adapter can route local inference back to Veyra's bundled Qwen. Without a compatible runtime, local mode works directly. External requests use the selected Beamcore provider and model; project context is sent only when a request is submitted with that provider selected. Beamcore itself is an optional, separately installed runtime; its upstream platform support determines where that integration can run.
+The **Beamcore** tab runs the upstream agent's full terminal interface in the project directory. Select **Start session**, then use **Settings · F3** to configure a provider, or `/` to open its command menu. Sessions, tools, memory, remote workflows and other upstream commands remain available through that interface. These tools can modify files on disk and execute commands; the Review tab continues to apply changes only after you review them. Mesh networking is opt-in and takes effect on the next session start.
+
+**Veyra Qwen** connects this full agent to the bundled model through an authenticated loopback endpoint that exists only while the session is active. External API providers use Beamcore's normal adapters. Local responses are delivered after generation completes; this is not token-by-token streaming. Tool selection remains limited by the small model's capacity. Provider settings are private to Veyra and are not written to project files. The upstream repository is not modified.
+
+Choose a Beamcore theme in **Settings → Appearance** to apply its palette throughout the IDE, syntax highlighting and terminal. An active Beamcore session follows changes made in Veyra's theme settings. Its own `/theme` command affects the agent session.
 
 Review the proposed replacements before choosing **Apply proposal**. Each replacement must match one unique source location, and every affected buffer is checked against its original snapshot before any edit is made. Changes go into editor buffers, with one undo operation per document. They are not saved automatically. **Build to verify** uses the normal build workflow and selected toolchain; the agent does not claim a successful build from a generated answer. Existing build output may describe an earlier saved version of a file.
 
@@ -139,7 +143,8 @@ Context lookup excludes external symlinks, common credential files, project-igno
 | --- | --- |
 | Compiler | C++20-capable compiler; MSVC, Clang, or GCC |
 | Build system | CMake 3.20 or later |
-| UI framework | Qt 6.2 or later: Core, Widgets, Concurrent, Sql; Test for the test suite |
+| UI framework | Qt 6.2 or later: Core, Widgets, Concurrent, Sql, Network; Test for the test suite |
+| Agent build | Erlang/OTP 27+ and Elixir 1.18+ with Mix; build-time only |
 | Model checkout | Git LFS |
 | Native debugging | LLDB DAP adapter (`lldb-dap`, or the older `lldb-vscode`) |
 | Language services | An SDK and a compatible language server for each language in use |
@@ -155,14 +160,14 @@ Local inference uses Metal by default on Apple Silicon and CPU on other platform
 
 ## Build and installation
 
-Run these commands from the repository root. Build directories are excluded from Git.
+Run these commands from the repository root. Build directories are excluded from Git. The default desktop build fetches a pinned Beamcore source archive and builds a self-contained release. Network access is needed during that build, not at application startup. `-DTS_BEAMCORE_ROOT=/path/to/release` uses an existing OTP release; `-DTS_BUNDLE_BEAMCORE=OFF` omits it for development or core-only checks.
 
 ### macOS
 
 Install the Xcode Command Line Tools, then install the build dependencies:
 
 ```sh
-brew install cmake qt git-lfs
+brew install cmake qt git-lfs erlang elixir
 git lfs install --local
 git lfs pull
 cmake --preset macos -DCMAKE_PREFIX_PATH="$(brew --prefix qt)"
@@ -181,7 +186,7 @@ The files are written to `out/macos/deployment.noindex/`. Open the DMG and drag 
 
 ### Linux
 
-On Ubuntu or Debian, install the build dependencies and optional C++ language/debugging tools:
+On Ubuntu or Debian, first install Erlang/OTP 27+ and Elixir 1.18+ with `mix` on PATH, then install the remaining build dependencies and optional C++ language/debugging tools:
 
 ```sh
 sudo apt-get update
@@ -198,7 +203,7 @@ Install the application with `sudo cmake --install out/linux`. The `installer` t
 
 ### Windows
 
-Install Visual Studio 2022 with the C++ desktop workload, CMake, Git LFS, and a Qt 6 build for MSVC 2022 x64. From a developer PowerShell, set the Qt path to the version installed on your machine:
+Install Visual Studio 2022 with the C++ desktop workload, CMake, Git LFS, a Qt 6 build for MSVC 2022 x64, Erlang/OTP 27 or later, and Elixir 1.18 or later (including Mix on PATH). From a developer PowerShell, set the Qt path to the version installed on your machine:
 
 ```powershell
 git lfs install --local
@@ -269,8 +274,8 @@ Third-party components retain their respective licenses.
 - **Qt 6** — licensed under applicable Qt licensing terms.
 - **llama.cpp** — MIT License.
 - **Qwen2.5-Coder** — Apache License 2.0.
-- **Beamcore** — optional, separately installed integration;
-  subject to its own licensing terms.
+- **Beamcore** — MIT License; bundled with its Erlang/OTP runtime.
+- **libvterm** — MIT License.
 
 See [Third-Party Notices](licenses/THIRD_PARTY_NOTICES.txt)
 for additional information.

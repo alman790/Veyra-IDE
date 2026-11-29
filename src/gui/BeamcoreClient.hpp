@@ -3,10 +3,12 @@
 #include "../platform/ProcessTree.hpp"
 #include <QJsonArray>
 #include <QJsonObject>
+#include <QLockFile>
 #include <QObject>
 #include <QProcess>
 #include <QTemporaryDir>
 #include <QTimer>
+#include <memory>
 
 class BeamcoreClient final : public QObject {
     Q_OBJECT
@@ -15,6 +17,7 @@ class BeamcoreClient final : public QObject {
     QTemporaryDir state_;
     QTimer deadline_;
     QByteArray pending_;
+    std::unique_ptr<QLockFile> lock_;
     bool ready_ = false;
     bool stopping_ = false;
     int nextId_ = 0, activeId_ = -1;
@@ -27,6 +30,8 @@ class BeamcoreClient final : public QObject {
     explicit BeamcoreClient(QObject* parent = nullptr);
     ~BeamcoreClient() override;
     static QString executable();
+    static QString providerStore();
+    bool releaseStore();
     bool start(QString& error);
     void requestProviders();
     void saveProvider(const QJsonObject& provider);

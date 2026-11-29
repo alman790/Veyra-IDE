@@ -661,5 +661,22 @@
   "Эту ячейку нельзя редактировать.": "This cell cannot be edited.",
   "Таблицы": "Tables",
   "SQL-консоль": "SQL console",
-  "Не удалось токенизировать запрос локальной модели.": "Unable to tokenize the local model request."
+  "Не удалось токенизировать запрос локальной модели.": "Unable to tokenize the local model request.",
+  "Начать сеанс": "Start session",
+  "Завершён": "Exited",
+  "Проверка": "Review",
+  "Провайдеры · F3": "Providers · F3",
+  "Команды · /": "Commands · /",
+  "Включить mesh при следующем запуске": "Enable mesh on next start",
+  "Beamcore работает в этой рабочей области. Его инструменты могут изменять файлы и выполнять команды. На вкладке «Проверка» изменения применяете вы.": "Beamcore runs in this workspace. Its tools can edit files and execute commands. Use the Review tab for changes that you apply yourself.",
+  "Хранилище провайдеров используется другим сеансом.": "The provider store is in use by another session.",
+  "Встроенный runtime Beamcore недоступен.": "The bundled Beamcore runtime is unavailable.",
+  "Очистить": "Clear",
+  "Копировать": "Copy",
+  "Вставить": "Paste",
+  "Настройки · F3": "Settings · F3",
+  "Встроенный Beamcore (автоматически)": "Bundled Beamcore (automatic)",
+  "Переопределить runtime": "Runtime override",
+  "Откройте папку проекта перед запуском Beamcore.": "Open a project folder before starting Beamcore.",
+  "Завершите текущий запрос агента перед запуском сеанса.": "Finish the current agent request before starting a session."
 }

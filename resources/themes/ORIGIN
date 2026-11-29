@@ -1,0 +1,6 @@
+Beamcore themes
+https://github.com/beamcore/agent
+Revision: b3fdf3f68f821859a9c717e41c7a54312c506991
+Source: lib/tui/themes/*.ex
+License: MIT; see licenses/Beamcore.txt.
+RGB and terminal color definitions are mapped to the native IDE palette.

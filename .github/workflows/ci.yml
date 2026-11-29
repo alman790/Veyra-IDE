@@ -29,7 +29,7 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y qt6-base-dev libqt6sql6-sqlite openssh-server libgl1-mesa-dev libxkbcommon-dev clangd clang lldb ninja-build dpkg-dev rpm file
       - name: Install macOS dependencies
         if: runner.os == 'macOS'
-        run: brew install qt ninja
+        run: brew install qt ninja erlang elixir
       - name: Install Qt on Windows
         if: runner.os == 'Windows'
         uses: jurplel/install-qt-action@v4
@@ -42,6 +42,12 @@ jobs:
         run: choco install nsis --no-progress -y
       - name: Install web language servers
         run: npm install --global typescript@5.9.3 typescript-language-server@4.3.4 vscode-langservers-extracted@4.10.0
+      - name: Install Erlang and Elixir
+        if: runner.os != 'macOS'
+        uses: erlef/setup-beam@v1
+        with:
+          otp-version: '27.3.4.4'
+          elixir-version: '1.18.4'
       - name: Configure
         run: cmake -S . -B build -DTS_REQUIRE_GUI=ON -DTS_BUILD_TESTS=ON -DCMAKE_BUILD_TYPE=Release
       - name: Build
@@ -84,7 +90,7 @@ jobs:
         with:
           lfs: true
       - run: sudo apt-get update && sudo apt-get install -y clang lldb qt6-base-dev libgl1-mesa-dev libxkbcommon-dev clangd
-      - run: cmake -S . -B build -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ -DTS_REQUIRE_GUI=ON -DTS_BUILD_TESTS=ON -DTS_ENABLE_SANITIZERS=ON -DCMAKE_BUILD_TYPE=Debug
+      - run: cmake -S . -B build -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ -DTS_REQUIRE_GUI=ON -DTS_BUILD_TESTS=ON -DTS_BUNDLE_BEAMCORE=OFF -DTS_ENABLE_SANITIZERS=ON -DCMAKE_BUILD_TYPE=Debug
       - name: Build and test with ASan and UBSan
         env:
           ASAN_OPTIONS: detect_leaks=0
@@ -134,7 +140,7 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y qt6-base-dev libqt6sql6-psql libqt6sql6-sqlite ninja-build
       - name: Build database integration tests
         run: |
-          cmake -S . -B build -G Ninja -DTS_LOCAL_MODEL=OFF -DTS_REQUIRE_GUI=ON -DCMAKE_BUILD_TYPE=Release
+          cmake -S . -B build -G Ninja -DTS_LOCAL_MODEL=OFF -DTS_BUNDLE_BEAMCORE=OFF -DTS_REQUIRE_GUI=ON -DCMAKE_BUILD_TYPE=Release
           cmake --build build --target veyra_database_postgres_tests --parallel 2
       - name: Test against PostgreSQL
         env:

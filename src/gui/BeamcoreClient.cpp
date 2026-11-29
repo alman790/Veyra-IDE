@@ -1,6 +1,7 @@
 #include "BeamcoreClient.hpp"
 #include "ToolDiscovery.hpp"
 #include "UiLanguage.hpp"
+#include <QCoreApplication>
 #include <QFile>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -25,6 +26,7 @@ BeamcoreClient::BeamcoreClient(QObject* parent) : QObject(parent) {
     });
     connect(&process_, &QProcess::errorOccurred, this, [this](QProcess::ProcessError error) {
         if (error == QProcess::FailedToStart) {
+            lock_.reset();
             deadline_.stop();
             emit failed(
                 UiLanguage::tr("Beamcore could not be started. Check its executable in the agent settings."));
@@ -33,6 +35,7 @@ BeamcoreClient::BeamcoreClient(QObject* parent) : QObject(parent) {
     connect(&process_, qOverload<int, QProcess::ExitStatus>(&QProcess::finished), this,
             [this](int, QProcess::ExitStatus) {
                 tree_.reset();
+                lock_.reset();
                 deadline_.stop();
                 ready_ = false;
                 const bool restart = stopping_ && !queued_.isEmpty();
@@ -65,10 +68,45 @@ QString BeamcoreClient::executable() {
     auto configured = QSettings().value("agent/beamcoreExecutable").toString();
     if (configured.startsWith("~/"))
         configured = QDir::homePath() + configured.mid(1);
-    return ToolDiscovery::find(configured.isEmpty() ? "beamcore" : configured);
+    if (!configured.isEmpty()) {
+        const auto custom = ToolDiscovery::find(configured);
+        if (!custom.isEmpty())
+            return custom;
+    }
+    const auto base = QCoreApplication::applicationDirPath();
+#ifdef Q_OS_WIN
+    const QStringList bundled{base + "/beamcore/bin/beamcore.exe"};
+#else
+    const QStringList bundled{base + "/../Resources/beamcore/bin/beamcore",
+                              base + "/../share/VeyraIDE/beamcore/bin/beamcore",
+                              base + "/beamcore/bin/beamcore"};
+#endif
+    for (const auto& path : bundled)
+        if (QFileInfo::exists(path))
+            return QDir::cleanPath(path);
+    return ToolDiscovery::find("beamcore");
+}
+
+QString BeamcoreClient::providerStore() {
+    return QSettings()
+        .value("agent/providerStore",
+               QStandardPaths::writableLocation(QStandardPaths::AppDataLocation) + "/agent/providers.dets")
+        .toString();
+}
+
+bool BeamcoreClient::releaseStore() {
+    if (!running()) {
+        lock_.reset();
+        return true;
+    }
+    if (activeId_ >= 0 || !queued_.isEmpty())
+        return false;
+    process_.closeWriteChannel();
+    return process_.waitForFinished(1500);
 }
 
 bool BeamcoreClient::start(QString& error) {
+
     if (running()) {
         if (stopping_) {
             error = UiLanguage::tr("The previous agent process is stopping. Try again shortly.");
@@ -79,7 +117,7 @@ bool BeamcoreClient::start(QString& error) {
     stopping_ = false;
     const auto program = executable();
     if (program.isEmpty() || !state_.isValid()) {
-        error = UiLanguage::tr("Install Beamcore or choose its executable to use its provider runtime.");
+        error = UiLanguage::tr("The bundled Beamcore runtime is unavailable.");
         return false;
     }
     QFile source(":/agent/bridge.exs");
@@ -92,11 +130,14 @@ bool BeamcoreClient::start(QString& error) {
     bridge.close();
     auto environment = ToolDiscovery::environment();
     environment.insert("VEYRA_AGENT_STATE", state_.path());
-    const auto store =
-        QSettings()
-            .value("agent/providerStore", QStandardPaths::writableLocation(QStandardPaths::AppDataLocation) +
-                                              "/agent/providers.dets")
-            .toString();
+    const auto store = providerStore();
+    QDir().mkpath(QFileInfo(store).absolutePath());
+    lock_ = std::make_unique<QLockFile>(store + ".lock");
+    if (!lock_->tryLock()) {
+        error = UiLanguage::tr("The provider store is in use by another session.");
+        lock_.reset();
+        return false;
+    }
     environment.insert("VEYRA_AGENT_CONFIG", store);
 
     const auto config = QSettings().value("agent/beamcoreConfig").toString();

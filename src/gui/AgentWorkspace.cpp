@@ -15,6 +15,7 @@ void MainWindow::setupProjectAgent() {
     agentDock_->setObjectName("projectAgentDock");
     agentDock_->setAllowedAreas(Qt::LeftDockWidgetArea | Qt::RightDockWidgetArea);
     agentPanel_ = new AgentPanel(agentDock_);
+    agentPanel_->setWorkspace([this] { return workspaceRoot_; });
     agentDock_->setWidget(agentPanel_);
     addDockWidget(Qt::RightDockWidgetArea, agentDock_);
     agentDock_->hide();

@@ -8,5 +8,9 @@
     </qresource>
     <qresource prefix="/agent">
         <file alias="bridge.exs">agent/bridge.exs</file>
+        <file alias="session.exs">agent/session.exs</file>
+    </qresource>
+    <qresource prefix="/themes">
+        <file alias="beamcore.json">themes/beamcore.json</file>
     </qresource>
 </RCC>

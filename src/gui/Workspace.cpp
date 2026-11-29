@@ -156,7 +156,7 @@ QWidget* MainWindow::buildIdeHeader() {
     scaleSelector_->hide();
     themeSelector_ = new QComboBox(bar);
     themeSelector_->setObjectName("themeSelector");
-    for (auto theme : {tsui::Theme::Darcula, tsui::Theme::Light, tsui::Theme::HighContrast})
+    for (auto theme : tsui::ThemeManager::themes())
         themeSelector_->addItem(tsui::ThemeManager::displayName(theme), tsui::ThemeManager::key(theme));
     themeSelector_->hide();
     connect(scaleSelector_, QOverload<int>::of(&QComboBox::currentIndexChanged), this, [this](int index) {
