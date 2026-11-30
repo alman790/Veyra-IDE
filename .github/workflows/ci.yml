@@ -48,10 +48,35 @@ jobs:
         with:
           otp-version: '27.3.4.4'
           elixir-version: '1.18.4'
+      - name: Restore Windows agent runtime
+        if: runner.os == 'Windows'
+        id: beamcore_cache
+        uses: actions/cache/restore@v5
+        with:
+          path: build/beamcore-source/src/beamcore/_build/prod/rel/beamcore
+          key: beamcore-windows-otp27.3.4.4-elixir1.18.4-${{ hashFiles('cmake/Beamcore.cmake', 'cmake/BuildBeamcore.cmake') }}
+      - name: Configure cached Windows agent
+        if: runner.os == 'Windows' && steps.beamcore_cache.outputs.cache-hit == 'true'
+        run: cmake -S . -B build -DTS_REQUIRE_GUI=ON -DTS_BUILD_TESTS=ON -DCMAKE_BUILD_TYPE=Release -DTS_BEAMCORE_ROOT="${{ github.workspace }}/build/beamcore-source/src/beamcore/_build/prod/rel/beamcore"
       - name: Configure
+        if: runner.os != 'Windows' || steps.beamcore_cache.outputs.cache-hit != 'true'
         run: cmake -S . -B build -DTS_REQUIRE_GUI=ON -DTS_BUILD_TESTS=ON -DCMAKE_BUILD_TYPE=Release
       - name: Build
         run: cmake --build build --config Release --parallel 2
+      - name: Cache Windows agent runtime
+        if: runner.os == 'Windows' && steps.beamcore_cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v5
+        with:
+          path: build/beamcore-source/src/beamcore/_build/prod/rel/beamcore
+          key: beamcore-windows-otp27.3.4.4-elixir1.18.4-${{ hashFiles('cmake/Beamcore.cmake', 'cmake/BuildBeamcore.cmake') }}
+      - name: Verify Windows runtime streams
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $reply = 'runtime-probe' | & ./build/Release/beamcore/bin/beamcore.exe eval 'IO.puts(String.trim(IO.gets("") || ""))'
+          if ($LASTEXITCODE -ne 0 -or ($reply -join "`n").Trim() -ne 'runtime-probe') {
+            throw 'Bundled runtime stdin/stdout probe failed'
+          }
       - name: Test
         run: ctest --test-dir build -C Release --output-on-failure
       - name: Check translations

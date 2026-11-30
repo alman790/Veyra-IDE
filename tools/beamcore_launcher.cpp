@@ -25,6 +25,24 @@ static std::wstring quote(const std::wstring& text) {
     return result + L'"';
 }
 
+static HANDLE inheritStream(DWORD stream) {
+    HANDLE original = GetStdHandle(stream);
+    HANDLE console = INVALID_HANDLE_VALUE;
+    if (!original || original == INVALID_HANDLE_VALUE) {
+        console =
+            CreateFileW(stream == STD_INPUT_HANDLE ? L"CONIN$" : L"CONOUT$", GENERIC_READ | GENERIC_WRITE,
+                        FILE_SHARE_READ | FILE_SHARE_WRITE, nullptr, OPEN_EXISTING, 0, nullptr);
+        original = console;
+    }
+    HANDLE inherited = nullptr;
+    if (original && original != INVALID_HANDLE_VALUE)
+        DuplicateHandle(GetCurrentProcess(), original, GetCurrentProcess(), &inherited, 0, TRUE,
+                        DUPLICATE_SAME_ACCESS);
+    if (console != INVALID_HANDLE_VALUE)
+        CloseHandle(console);
+    return inherited;
+}
+
 int wmain(int argc, wchar_t** argv) {
     try {
         std::vector<wchar_t> executable(32768);
@@ -37,6 +55,7 @@ int wmain(int argc, wchar_t** argv) {
         std::wifstream versions(root / L"releases" / L"start_erl.data");
         std::wstring erts, version;
         versions >> erts >> version;
+        versions.close();
         if (erts.empty() || version.empty())
             return 2;
         if (argc == 2 && std::wstring(argv[1]) == L"version") {
@@ -85,10 +104,22 @@ int wmain(int argc, wchar_t** argv) {
             command += L' ' + quote(argument);
         STARTUPINFOW startup{};
         startup.cb = sizeof(startup);
+        startup.dwFlags = STARTF_USESTDHANDLES;
+        startup.hStdInput = inheritStream(STD_INPUT_HANDLE);
+        startup.hStdOutput = inheritStream(STD_OUTPUT_HANDLE);
+        startup.hStdError = inheritStream(STD_ERROR_HANDLE);
         PROCESS_INFORMATION process{};
-        if (!CreateProcessW(program.c_str(), command.data(), nullptr, nullptr, TRUE, 0, nullptr, nullptr,
-                            &startup, &process))
+        const DWORD flags = GetConsoleWindow() ? 0 : CREATE_NO_WINDOW;
+        const bool created = CreateProcessW(program.c_str(), command.data(), nullptr, nullptr, TRUE, flags,
+                                            nullptr, nullptr, &startup, &process);
+        const auto error = GetLastError();
+        for (const auto handle : {startup.hStdInput, startup.hStdOutput, startup.hStdError})
+            if (handle)
+                CloseHandle(handle);
+        if (!created) {
+            std::cerr << "Could not start bundled Erlang runtime (" << error << ").\n";
             return 3;
+        }
         CloseHandle(process.hThread);
         WaitForSingleObject(process.hProcess, INFINITE);
         DWORD code = 0;
