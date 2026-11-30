@@ -109,6 +109,7 @@ bool BeamcoreSession::prepare() {
     }
     auto environment = ToolDiscovery::environment();
     environment.insert("VEYRA_AGENT_STATE", state_);
+    environment.insert("VEYRA_AGENT_TERMINAL", "1");
     environment.insert("VEYRA_AGENT_CONFIG", store);
     environment.insert("VEYRA_THEME_FILE", state_ + "/theme");
     environment.insert("VEYRA_MESH",

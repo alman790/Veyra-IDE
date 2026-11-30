@@ -7,6 +7,9 @@
 #include <QJsonObject>
 #include <QSettings>
 #include <QStandardPaths>
+#ifdef Q_OS_WIN
+#include <windows.h>
+#endif
 
 BeamcoreClient::BeamcoreClient(QObject* parent) : QObject(parent) {
     deadline_.setSingleShot(true);
@@ -17,6 +20,11 @@ BeamcoreClient::BeamcoreClient(QObject* parent) : QObject(parent) {
     connect(&process_, &QProcess::readyReadStandardOutput, this, &BeamcoreClient::consume);
     connect(&process_, &QProcess::readyReadStandardError, this, [this] { process_.readAllStandardError(); });
     tree_.configure(process_);
+#ifdef Q_OS_WIN
+    process_.setCreateProcessArgumentsModifier([](QProcess::CreateProcessArguments* args) {
+        args->flags |= CREATE_NEW_PROCESS_GROUP | CREATE_NO_WINDOW;
+    });
+#endif
     connect(&process_, &QProcess::started, this, [this] {
         QString error;
         if (!tree_.attach(process_.processId(), error)) {
@@ -130,6 +138,7 @@ bool BeamcoreClient::start(QString& error) {
     bridge.close();
     auto environment = ToolDiscovery::environment();
     environment.insert("VEYRA_AGENT_STATE", state_.path());
+    environment.remove("VEYRA_AGENT_TERMINAL");
     const auto store = providerStore();
     QDir().mkpath(QFileInfo(store).absolutePath());
     lock_ = std::make_unique<QLockFile>(store + ".lock");

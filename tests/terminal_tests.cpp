@@ -223,6 +223,7 @@ int main(int argc, char** argv) {
             env.insert("VEYRA_LOCAL_ENDPOINT", endpoint.endpoint());
             env.insert("VEYRA_LOCAL_TOKEN", endpoint.token());
             env.insert("VEYRA_MESH", "false");
+            env.insert("VEYRA_AGENT_TERMINAL", "1");
             env.remove("TELEGRAM_BOT_TOKEN");
             env.remove("DISCORD_BOT_TOKEN");
             output.clear();
@@ -247,8 +248,10 @@ int main(int argc, char** argv) {
             };
             process.write("Explain this project");
             process.write(QByteArray(1, char(19)));
-            require(waitFor([&] { return calls >= 3 || done; }, 30000) && !done,
-                    "Beamcore submits to bundled Qwen endpoint");
+            const bool submitted = waitFor([&] { return calls >= 3 || done; }, 30000) && !done;
+            if (!submitted)
+                std::cerr << terminal.screenText().toStdString() << '\n' << failure.toStdString() << '\n';
+            require(submitted, "Beamcore submits to bundled Qwen endpoint");
             require(waitFor([&] { return terminal.screenText().contains("Local session response"); }, 15000),
                     "Beamcore displays local model response");
             require(!terminal.screenText().trimmed().isEmpty(), "Beamcore paints terminal");

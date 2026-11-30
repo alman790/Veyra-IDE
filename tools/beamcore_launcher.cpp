@@ -83,7 +83,8 @@ int wmain(int argc, wchar_t** argv) {
         SetEnvironmentVariableW(L"PATH", bundledPath.c_str());
         const auto program = runtime / L"erl.exe";
 
-        const std::vector<std::wstring> arguments{L"-noshell",
+        const bool terminal = GetEnvironmentVariableW(L"VEYRA_AGENT_TERMINAL", nullptr, 0) > 0;
+        const std::vector<std::wstring> arguments{terminal ? L"-noinput" : L"-noshell",
                                                   L"-boot",
                                                   (release / L"start_clean").wstring(),
                                                   L"-boot_var",
