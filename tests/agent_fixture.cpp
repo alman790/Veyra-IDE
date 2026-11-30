@@ -2,21 +2,32 @@
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QTcpSocket>
 #include <QThread>
 #include <iostream>
 
-static void emitMessage(const QJsonObject& object) {
-    std::cout << "VEYRA_AGENT " << QJsonDocument(object).toJson(QJsonDocument::Compact).constData()
-              << std::endl;
-}
-
 int main(int argc, char** argv) {
     QCoreApplication app(argc, argv);
+    QTcpSocket socket;
+    socket.connectToHost(QHostAddress::LocalHost, qEnvironmentVariableIntValue("VEYRA_AGENT_PORT"));
+    if (!socket.waitForConnected(5000))
+        return 1;
+    socket.write(QJsonDocument(QJsonObject{{"token", qEnvironmentVariable("VEYRA_AGENT_TOKEN")}})
+                     .toJson(QJsonDocument::Compact) +
+                 '\n');
+    const auto emitMessage = [&](const QJsonObject& object) {
+        socket.write("VEYRA_AGENT " + QJsonDocument(object).toJson(QJsonDocument::Compact) + '\n');
+        socket.flush();
+    };
     emitMessage({{"type", "ready"}, {"version", 1}});
-    std::string line;
     int step = 0;
-    while (std::getline(std::cin, line)) {
-        const auto request = QJsonDocument::fromJson(QByteArray::fromStdString(line)).object();
+    while (socket.state() == QAbstractSocket::ConnectedState) {
+        if (!socket.canReadLine()) {
+            if (!socket.waitForReadyRead(30000))
+                break;
+            continue;
+        }
+        const auto request = QJsonDocument::fromJson(socket.readLine()).object();
         if (request.value("method") == "providers") {
             emitMessage({{"type", "providers"},
                          {"providers",
