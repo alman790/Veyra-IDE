@@ -125,8 +125,10 @@ int main(int argc, char** argv) {
         QObject::connect(&client, &BeamcoreClient::responseReceived, &client,
                          [&](const QString& value) { answer = value; });
         client.requestProviders();
-        check(waitFor([&] { return !providers.isEmpty() || !error.isEmpty(); }) && error.isEmpty(),
-              "Read providers through the real release runtime");
+        const bool receivedProviders = waitFor([&] { return !providers.isEmpty() || !error.isEmpty(); });
+        if (!receivedProviders || !error.isEmpty())
+            std::cerr << error.toStdString() << '\n';
+        check(receivedProviders && error.isEmpty(), "Read providers through the real release runtime");
         check(providers.size() == 1 && providers[0].toObject().value("name") == "veyra-fixture",
               "Only isolated providers are exposed");
         client.chat(QJsonArray{QJsonObject{{"role", "user"}, {"content", "compiler-context-fixture"}}},

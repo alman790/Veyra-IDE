@@ -233,8 +233,9 @@ int main(int argc, char** argv) {
                 runtime,
                 {"eval", "Code.eval_file(System.fetch_env!(\"VEYRA_AGENT_STATE\") <> \"/session.exs\")"},
                 temporary.path(), env, terminal.rows(), terminal.columns());
-            const bool booted =
-                waitFor([&] { return output.contains("\x1b[?1049h") || done || !failure.isEmpty(); }, 30000);
+            const bool booted = waitFor(
+                [&] { return terminal.screenText().contains("Ask BeamCore") || done || !failure.isEmpty(); },
+                30000);
             if (!booted || done || !failure.isEmpty())
                 std::cerr << output.constData() << failure.toStdString() << '\n';
             require(booted, "Real Beamcore initializes terminal");

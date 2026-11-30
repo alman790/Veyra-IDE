@@ -157,7 +157,12 @@ bool BeamcoreClient::start(QString& error) {
 }
 
 void BeamcoreClient::send(const QJsonObject& message) {
-    process_.write(QJsonDocument(message).toJson(QJsonDocument::Compact) + '\n');
+#ifdef Q_OS_WIN
+    const QByteArray ending = "\r\n";
+#else
+    const QByteArray ending = "\n";
+#endif
+    process_.write(QJsonDocument(message).toJson(QJsonDocument::Compact) + ending);
 }
 
 void BeamcoreClient::request(const QJsonObject& message) {

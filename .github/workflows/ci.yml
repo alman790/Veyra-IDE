@@ -77,6 +77,43 @@ jobs:
           if ($LASTEXITCODE -ne 0 -or ($reply -join "`n").Trim() -ne 'runtime-probe') {
             throw 'Bundled runtime stdin/stdout probe failed'
           }
+      - name: Verify hidden Windows runtime
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $start = [System.Diagnostics.ProcessStartInfo]::new()
+          $start.FileName = (Resolve-Path ./build/Release/beamcore/bin/beamcore.exe).Path
+          $start.UseShellExecute = $false
+          $start.CreateNoWindow = $true
+          $start.RedirectStandardInput = $true
+          $start.RedirectStandardOutput = $true
+          $start.RedirectStandardError = $true
+          $start.ArgumentList.Add('eval')
+          $start.ArgumentList.Add('IO.puts("stream-ready"); IO.puts(String.trim(IO.gets("")))')
+          $child = [System.Diagnostics.Process]::new()
+          $child.StartInfo = $start
+          try {
+            [void]$child.Start()
+            $errors = $child.StandardError.ReadToEndAsync()
+            $ready = $child.StandardOutput.ReadLineAsync()
+            if (-not $ready.Wait(15000) -or $ready.Result -ne 'stream-ready') {
+              throw 'Hidden runtime did not announce readiness'
+            }
+            $child.StandardInput.NewLine = "`r`n"
+            $child.StandardInput.WriteLine('hidden-probe')
+            $answer = $child.StandardOutput.ReadLineAsync()
+            if (-not $answer.Wait(15000) -or $answer.Result -ne 'hidden-probe') {
+              throw 'Hidden runtime did not read stdin'
+            }
+            $child.StandardInput.Close()
+            if (-not $child.WaitForExit(10000) -or $child.ExitCode -ne 0) {
+              throw 'Hidden runtime did not stop cleanly'
+            }
+          } finally {
+            if ($child.Id -and -not $child.HasExited) { $child.Kill($true); $child.WaitForExit() }
+            if ($errors) { Write-Host $errors.Result }
+            $child.Dispose()
+          }
       - name: Test
         run: ctest --test-dir build -C Release --output-on-failure
       - name: Check translations
