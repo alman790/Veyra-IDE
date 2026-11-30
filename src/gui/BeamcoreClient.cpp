@@ -7,6 +7,7 @@
 #include <QJsonObject>
 #include <QSettings>
 #include <QStandardPaths>
+#include <QUuid>
 #ifdef Q_OS_WIN
 #include <windows.h>
 #endif
@@ -17,7 +18,41 @@ BeamcoreClient::BeamcoreClient(QObject* parent) : QObject(parent) {
         stop();
         emit failed(UiLanguage::tr("The agent request timed out."));
     });
-    connect(&process_, &QProcess::readyReadStandardOutput, this, &BeamcoreClient::consume);
+    connect(&process_, &QProcess::readyReadStandardOutput, this,
+            [this] { process_.readAllStandardOutput(); });
+    connect(&server_, &QTcpServer::newConnection, this, [this] {
+        while (server_.hasPendingConnections()) {
+            auto* candidate = server_.nextPendingConnection();
+            auto handshake = std::make_shared<QByteArray>();
+            QTimer::singleShot(2000, candidate, [this, candidate] {
+                if (socket_ != candidate)
+                    candidate->abort();
+            });
+            connect(candidate, &QTcpSocket::disconnected, candidate, &QObject::deleteLater);
+            connect(candidate, &QTcpSocket::readyRead, this, [this, candidate, handshake] {
+                if (socket_ == candidate) {
+                    consume();
+                    return;
+                }
+                *handshake += candidate->readAll();
+                const auto newline = handshake->indexOf('\n');
+                if (handshake->size() > 4096 || socket_) {
+                    candidate->abort();
+                    return;
+                }
+                if (newline < 0)
+                    return;
+                const auto auth = QJsonDocument::fromJson(handshake->left(newline)).object();
+                if (token_.isEmpty() || auth.value("token").toString().toUtf8() != token_) {
+                    candidate->abort();
+                    return;
+                }
+                socket_ = candidate;
+                pending_ = handshake->mid(newline + 1);
+                consume();
+            });
+        }
+    });
     connect(&process_, &QProcess::readyReadStandardError, this, [this] { process_.readAllStandardError(); });
     tree_.configure(process_);
 #ifdef Q_OS_WIN
@@ -34,6 +69,7 @@ BeamcoreClient::BeamcoreClient(QObject* parent) : QObject(parent) {
     });
     connect(&process_, &QProcess::errorOccurred, this, [this](QProcess::ProcessError error) {
         if (error == QProcess::FailedToStart) {
+            closeTransport();
             lock_.reset();
             deadline_.stop();
             emit failed(
@@ -43,6 +79,7 @@ BeamcoreClient::BeamcoreClient(QObject* parent) : QObject(parent) {
     connect(&process_, qOverload<int, QProcess::ExitStatus>(&QProcess::finished), this,
             [this](int, QProcess::ExitStatus) {
                 tree_.reset();
+                closeTransport();
                 lock_.reset();
                 deadline_.stop();
                 ready_ = false;
@@ -109,7 +146,8 @@ bool BeamcoreClient::releaseStore() {
     }
     if (activeId_ >= 0 || !queued_.isEmpty())
         return false;
-    process_.closeWriteChannel();
+    if (socket_)
+        socket_->disconnectFromHost();
     return process_.waitForFinished(1500);
 }
 
@@ -136,15 +174,24 @@ bool BeamcoreClient::start(QString& error) {
         return false;
     }
     bridge.close();
+    closeTransport();
+    if (!server_.listen(QHostAddress::LocalHost, 0)) {
+        error = UiLanguage::tr("The bundled Beamcore runtime is unavailable.");
+        return false;
+    }
+    token_ = QUuid::createUuid().toByteArray(QUuid::WithoutBraces);
     auto environment = ToolDiscovery::environment();
     environment.insert("VEYRA_AGENT_STATE", state_.path());
     environment.remove("VEYRA_AGENT_TERMINAL");
+    environment.insert("VEYRA_AGENT_PORT", QString::number(server_.serverPort()));
+    environment.insert("VEYRA_AGENT_TOKEN", QString::fromUtf8(token_));
     const auto store = providerStore();
     QDir().mkpath(QFileInfo(store).absolutePath());
     lock_ = std::make_unique<QLockFile>(store + ".lock");
     if (!lock_->tryLock()) {
         error = UiLanguage::tr("The provider store is in use by another session.");
         lock_.reset();
+        closeTransport();
         return false;
     }
     environment.insert("VEYRA_AGENT_CONFIG", store);
@@ -166,12 +213,8 @@ bool BeamcoreClient::start(QString& error) {
 }
 
 void BeamcoreClient::send(const QJsonObject& message) {
-#ifdef Q_OS_WIN
-    const QByteArray ending = "\r\n";
-#else
-    const QByteArray ending = "\n";
-#endif
-    process_.write(QJsonDocument(message).toJson(QJsonDocument::Compact) + ending);
+    if (socket_)
+        socket_->write(QJsonDocument(message).toJson(QJsonDocument::Compact) + '\n');
 }
 
 void BeamcoreClient::request(const QJsonObject& message) {
@@ -225,7 +268,8 @@ void BeamcoreClient::inferenceResult(int id, const QString& content) {
 }
 
 void BeamcoreClient::consume() {
-    pending_ += process_.readAllStandardOutput();
+    if (socket_)
+        pending_ += socket_->readAll();
     if (pending_.size() > 2 * 1024 * 1024) {
         stop();
         emit failed(UiLanguage::tr("The agent response exceeded its size limit."));
@@ -276,4 +320,15 @@ void BeamcoreClient::stop() {
     }
     ready_ = false;
     pending_.clear();
+    closeTransport();
+}
+
+void BeamcoreClient::closeTransport() {
+    socket_.clear();
+    server_.close();
+    for (auto* connection : server_.findChildren<QTcpSocket*>()) {
+        connection->abort();
+        connection->deleteLater();
+    }
+    token_.clear();
 }

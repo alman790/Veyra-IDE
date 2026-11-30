@@ -1,10 +1,31 @@
 defmodule Veyra.BeamcoreBridge do
   @prefix "VEYRA_AGENT "
 
-  def emit(message), do: IO.puts(@prefix <> Jason.encode!(message))
+  def emit(message),
+    do: :gen_tcp.send(Process.get(:veyra_socket), @prefix <> Jason.encode!(message) <> "\n")
+
+  defp readline do
+    case :gen_tcp.recv(Process.get(:veyra_socket), 0) do
+      {:ok, line} -> line
+      {:error, _} -> :eof
+    end
+  end
 
   def start do
     Logger.configure(level: :error)
+
+    port = System.fetch_env!("VEYRA_AGENT_PORT") |> String.to_integer()
+
+    {:ok, socket} =
+      :gen_tcp.connect({127, 0, 0, 1}, port, [:binary, packet: :line, active: false], 5000)
+
+    Process.put(:veyra_socket, socket)
+
+    :ok =
+      :gen_tcp.send(
+        socket,
+        Jason.encode!(%{token: System.fetch_env!("VEYRA_AGENT_TOKEN")}) <> "\n"
+      )
 
     with {:ok, _} <- Application.ensure_all_started(:openai_ex),
          {:ok, _} <- Application.ensure_all_started(:req) do
@@ -36,7 +57,7 @@ defmodule Veyra.BeamcoreBridge do
   end
 
   defp loop do
-    case IO.gets("") do
+    case readline() do
       :eof ->
         :ok
 
@@ -126,7 +147,7 @@ defmodule Veyra.BeamcoreBridge do
       max_tokens: request["max_tokens"] || 768
     })
 
-    case IO.gets("") do
+    case readline() do
       line when is_binary(line) ->
         case Jason.decode(line) do
           {:ok, %{"method" => "inference_result", "id" => ^id, "content" => content}} ->

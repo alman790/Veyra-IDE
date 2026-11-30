@@ -5,7 +5,10 @@
 #include <QJsonObject>
 #include <QLockFile>
 #include <QObject>
+#include <QPointer>
 #include <QProcess>
+#include <QTcpServer>
+#include <QTcpSocket>
 #include <QTemporaryDir>
 #include <QTimer>
 #include <memory>
@@ -16,6 +19,9 @@ class BeamcoreClient final : public QObject {
     ProcessTree tree_;
     QTemporaryDir state_;
     QTimer deadline_;
+    QTcpServer server_;
+    QPointer<QTcpSocket> socket_;
+    QByteArray token_;
     QByteArray pending_;
     std::unique_ptr<QLockFile> lock_;
     bool ready_ = false;
@@ -24,6 +30,7 @@ class BeamcoreClient final : public QObject {
     QJsonObject queued_;
     void send(const QJsonObject& message);
     void consume();
+    void closeTransport();
     void request(const QJsonObject& message);
 
   public:
