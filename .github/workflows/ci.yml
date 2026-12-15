@@ -27,9 +27,16 @@ jobs:
       - name: Install Linux dependencies
         if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y qt6-base-dev libqt6sql6-sqlite openssh-server libgl1-mesa-dev libxkbcommon-dev clangd clang lldb ninja-build dpkg-dev rpm file
-      - name: Install macOS dependencies
-        if: runner.os == 'macOS'
+      - name: Install macOS arm64 dependencies
+        if: runner.os == 'macOS' && runner.arch == 'ARM64'
         run: brew install qt ninja erlang elixir
+      - name: Install Qt on macOS Intel
+        if: runner.os == 'macOS' && runner.arch == 'X64'
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: '6.8.3'
+          arch: clang_64
+          cache: true
       - name: Install Qt on Windows
         if: runner.os == 'Windows'
         uses: jurplel/install-qt-action@v4
@@ -43,7 +50,7 @@ jobs:
       - name: Install web language servers
         run: npm install --global typescript@5.9.3 typescript-language-server@4.3.4 vscode-langservers-extracted@4.10.0
       - name: Install Erlang and Elixir
-        if: runner.os != 'macOS'
+        if: runner.os != 'macOS' || runner.arch == 'X64'
         uses: erlef/setup-beam@v1
         with:
           otp-version: '27.3.4.4'

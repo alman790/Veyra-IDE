@@ -26,7 +26,24 @@ if(APPLE)
     file(MAKE_DIRECTORY "${bundle}/Contents/PlugIns/platforms")
     get_filename_component(cocoa "${plugins}/platforms/libqcocoa.dylib" REALPATH)
     file(COPY "${cocoa}" DESTINATION "${bundle}/Contents/PlugIns/platforms")
-    set(deployArgs "${bundle}" -no-strip -no-plugins -no-codesign "-executable=${bundle}/Contents/PlugIns/platforms/libqcocoa.dylib")
+    
+    set(deployArgs
+            "${bundle}"
+            -no-strip
+            -no-plugins
+            "-executable=${bundle}/Contents/PlugIns/platforms/libqcocoa.dylib"
+    )
+
+    execute_process(
+            COMMAND "${qtbin}/macdeployqt"
+            OUTPUT_VARIABLE deployHelp
+            ERROR_VARIABLE deployHelpError
+    )
+
+    if("${deployHelp}\n${deployHelpError}" MATCHES "-no-codesign")
+        list(APPEND deployArgs -no-codesign)
+    endif()
+
     foreach(format qjpeg qgif qsvg)
         if(EXISTS "${plugins}/imageformats/lib${format}.dylib")
             file(MAKE_DIRECTORY "${bundle}/Contents/PlugIns/imageformats")
