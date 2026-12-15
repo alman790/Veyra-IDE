@@ -51,7 +51,7 @@ jobs:
       - name: Restore Windows agent runtime
         if: runner.os == 'Windows'
         id: beamcore_cache
-        uses: actions/cache/restore@v5
+        uses: actions/cache/restore@v6
         with:
           path: build/beamcore-source/src/beamcore/_build/prod/rel/beamcore
           key: beamcore-windows-otp27.3.4.4-elixir1.18.4-${{ hashFiles('cmake/Beamcore.cmake', 'cmake/BuildBeamcore.cmake') }}
@@ -65,7 +65,7 @@ jobs:
         run: cmake --build build --config Release --parallel 2
       - name: Cache Windows agent runtime
         if: runner.os == 'Windows' && steps.beamcore_cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v5
+        uses: actions/cache/save@v6
         with:
           path: build/beamcore-source/src/beamcore/_build/prod/rel/beamcore
           key: beamcore-windows-otp27.3.4.4-elixir1.18.4-${{ hashFiles('cmake/Beamcore.cmake', 'cmake/BuildBeamcore.cmake') }}
